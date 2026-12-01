@@ -8,6 +8,20 @@ El sistema de gestión de consultas distribuye sus responsabilidades en tres com
 
 ## Recorrido de una consulta
 
+## 🏛️ Arquitectura General
+
+```
+[Archivos .txt en inbox/] ➔ [Procesador Python] ➔ (HTTP POST Webhook) ➔ [n8n Workflow en Docker]
+                                                                                ↓
+                                                                  [Consulta Base de Conocimiento]
+                                                                                ↓
+                                                                     [Google Gemini API]
+                                                                                ↓
+[Resultados en JSON] ⬅ [Procesador Python] ⬅ (HTTP Response JSON) ⬅ [Respond to Webhook]
+
+```
+
+
 1. **Procesador Python (Fuera de Docker):** Lee los archivos `.txt` de consultas, los envía por HTTP al Webhook de n8n, gestiona excepciones (caídas de red, timeout, respuestas inválidas) y guarda/actualiza el estado de cada consulta en un archivo `.json` local.
 
 2. **Workflow n8n (En Docker 2.46.5):** Recibe la consulta mediante un nodo **Webhook**, lee la documentación institucional montada en modo solo lectura, evalúa la consulta con **Gemini** (`gemini-3.5-flash-lite`) y responde mediante **Respond to Webhook** respetando el contrato JSON de `especificacion_tecnica.md`.
@@ -25,6 +39,13 @@ Una consulta que puede responderse con la documentación.
 Una consulta ambigua o sin información suficiente.
 Una consulta con varias preguntas, de las cuales solo algunas pueden responderse.
 Un fallo técnico durante el procesamiento.
+
+## 🚦 Política de Estados
+
+* **`RESPONDIDA`** (`requiere_revision_humana: false`): La consulta se responde con la información explícita de `knowledge_base.md`.
+* **`DERIVADA`** (`requiere_revision_humana: true`): Consultas ambiguas, incompletas, múltiples con cobertura parcial o fuera del reglamento.
+* **`ERROR`** (`requiere_revision_humana: true`): Fallos de comunicación HTTP, timeout o formateo JSON.
+
 
 ## Organización del trabajo
 

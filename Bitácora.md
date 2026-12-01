@@ -9,7 +9,7 @@
 
 ## Registro de trabajo
 
-- Fecha y participantes: Juan Cabrera, Gabriela Rodríguez, Wiston Travieso
+- Fecha y participantes: Juan Cabrera, Gabriela Rodríguez, Wiston Travieso  (01/12/26)
 
 - Propósito de la sesión: Crear un primer diseño que describa el recorrido de los datos, las responsabilidades de cada componente y posibles errores.
  

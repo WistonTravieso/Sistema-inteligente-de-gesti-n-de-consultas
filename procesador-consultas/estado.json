@@ -1,0 +1,6 @@
+{
+  "consulta_vacia": {
+    "status": "error",
+    "reason": "la consulta esta vacía"
+  }
+}

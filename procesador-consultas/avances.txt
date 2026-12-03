@@ -1,32 +1,16 @@
-CHECKLIST DE PROCESSOR.PY
+CHECKLIST DE LA ACTIVIDAD — PROCESSOR.PY
 
-Hecho durante la práctica
-[x] Crear processor.py y ejecutarlo con python3.
-[x] Leer config.json y obtener las rutas de inbox y del estado.
-[x] Recorrer los archivos .txt de inbox en orden.
-[x] Usar archivo.stem para obtener el identificador al inicio del bucle.
-[x] Leer cada consulta en UTF-8 y detectar las vacías con .strip().
-[x] Registrar las consultas vacías con status "error" y un motivo.
-[x] Cargar los estados desde JSON y empezar con {} si el archivo falta.
-[x] Saltar las consultas "resolved" o "needs_review" y dejar pasar las que tienen "error".
-[x] Detenerse si el JSON del estado tiene un error de sintaxis.
-[x] Validar que el estado y sus registros sean diccionarios y que cada status sea válido.
-[x] Guardar el diccionario en JSON. Se corrigió el error de mayúsculas en json.dump().
+Hecho
+[x] Crear processor.py como punto de entrada y ejecutarlo con python3.
+[x] Leer la configuración y los archivos .txt de inbox. Usar el nombre sin extensión como identificador.
+[x] Cargar y guardar un diccionario de estados como JSON. Empezar con {} si no existe el archivo.
+[x] Omitir consultas resolved y needs_review. Volver a intentar las que tienen error en una ejecución posterior, sin reintentos indefinidos.
+[x] Manejar el inbox vacío y registrar las consultas vacías como error sin enviarlas.
+[x] Informar un estado corrupto y detener el programa antes de sobrescribirlo.
+[x] Implementar la validación del contrato de respuesta. Comprobar campos obligatorios, tipos, valores permitidos, id y coherencia entre status, answer, reason y sources.
 
-Comprobado en la terminal
-[x] Se mostraron las preguntas de consulta_001 a consulta_012.
-[x] El aviso de consulta vacía salió con el identificador consulta_vacia.
-[x] Se resolvió el error de lectura que apareció después de que el archivo de estado quedó vacío.
-
-Pendiente de confirmar o probar
-[ ] Confirmar que ambos open del estado usan ruta_estado.
-[ ] Confirmar si se agregó el guardado en un archivo temporal con replace().
-[ ] Ejecutar dos veces con un registro "resolved", uno "needs_review" y uno "error". Comprobar que solo el último se vuelve a leer.
-[ ] Probar con el inbox vacío.
-[ ] Probar con una copia de un estado inválido, por ejemplo [], y verificar que quede intacto.
-
-Pendiente de la consigna
-[ ] Integrar call_n8n y registrar los fallos de conexión.
-[ ] Validar las respuestas con el contrato JSON del equipo y guardar los resultados completos por identificador.
-[ ] Preparar config.example.json sin secretos y documentar la ejecución en README.md.
-[ ] preparar la bitacora
+Pendiente
+[ ] Configurar webhook_url y comprobar el envío con call_n8n y el guardado de una respuesta completa por identificador.
+[ ] Verificar que un fallo de conexión o una respuesta inválida se registre como error con un motivo claro y que se conserven los resultados anteriores.
+[ ] Documentar en README.md cómo configurar y ejecutar processor.py.
+[ ] bitacora

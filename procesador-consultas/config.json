@@ -1,4 +1,5 @@
 {
   "inbox_dir": "inbox",
-  "state_file": "estado.json"
+  "state_file": "estado.json",
+  "webhook_url": "poner_aca_url_del_webhook"
 }

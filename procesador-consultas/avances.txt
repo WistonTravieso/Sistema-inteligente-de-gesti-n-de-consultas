@@ -1,6 +1,5 @@
 CHECKLIST DE PROCESSOR.PY
 
-Hecho durante la práctica
 [x] Crear processor.py y ejecutarlo con python3.
 [x] Leer config.json y obtener las rutas de inbox y del estado.
 [x] Recorrer los archivos .txt de inbox en orden.
@@ -18,7 +17,7 @@ Comprobado en la terminal
 [x] El aviso de consulta vacía salió con el identificador consulta_vacia.
 [x] Se resolvió el error de lectura que apareció después de que el archivo de estado quedó vacío.
 
-Pendiente de confirmar o probar
+Pendiente de probar
 [ ] Confirmar que ambos open del estado usan ruta_estado.
 [ ] Confirmar si se agregó el guardado en un archivo temporal con replace().
 [ ] Ejecutar dos veces con un registro "resolved", uno "needs_review" y uno "error". Comprobar que solo el último se vuelve a leer.

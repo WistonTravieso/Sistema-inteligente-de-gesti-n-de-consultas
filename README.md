@@ -27,8 +27,37 @@ Este proyecto es un prototipo integral de gestión de consultas educativas. El s
 └── README.md                   # Guía de inicio y mapa del proyecto
 
 ```
+## Cómo ejecutar el procesador
 
----
+1. Entrá a la carpeta `procesador-consultas`.
+
+   ```bash
+   cd procesador-consultas
+   ```
+
+2. Si todavía no tenés `config.json`, crealo a partir de la plantilla.
+
+   ```bash
+   cp config.example.json config.json
+   ```
+
+   Abrí `config.json` y poné la URL del webhook de tu equipo en `webhook_url`. El workflow de n8n tiene que estar activo. Guardá la URL real solo en tu copia local de `config.json`.
+
+3. Poné las consultas en `inbox/`, una por archivo `.txt`, y ejecutá:
+
+   ```bash
+   python3 processor.py
+   ```
+
+### Dónde ver los resultados
+
+Con la configuración de ejemplo, los resultados quedan en `estado.json`. Cada consulta se guarda con el nombre de su archivo sin `.txt`.
+
+- `resolved` — La consulta tiene una respuesta.
+- `needs_review` — La consulta requiere revisión humana. El campo `reason` explica el motivo.
+- `error` — La consulta está vacía o hubo un problema al procesarla. El campo `reason` indica qué pasó.
+
+Al ejecutar el programa otra vez, se saltean las consultas en `resolved` o `needs_review` y se vuelven a intentar las que quedaron en `error`. Las consultas vacías se registran sin enviarlas a n8n.
 
 ## 👥 Equipo de Desarrollo
 

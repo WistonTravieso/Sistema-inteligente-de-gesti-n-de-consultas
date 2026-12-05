@@ -82,3 +82,22 @@ Integrar Python con n8n. (El enlace se debe subir config.JSON)
 
 - Próximos pasos y responsables:
   Todo el equipo: Revisar, documentación, organizar archivos y parametrizar contenedores.
+
+
+
+fecha 03 y 04/12/26 - Desarrollo y pruebas de processor.py
+**responsable**: Juan Cabrera
+Primera sesión: 03/12 a las 22:00 -> 04/12 a las 00:00
+segunda sesión: 04/12 de 11:00 a 17:30
+
+implementé "processor.py" para leer la configuración y recorrer los archivos .txt de inbox. Use el nombre de cada archivo sin extensión como identificador. agregue la carga y guardado de estados en JSON para omitir consultas finalizadas y volver a intentar las que quedaron en "error" en la siguiente ejecución 
+
+integré "call_n8n" que venia incluida como ayuda en el starter y también agregue la validación del contrato de respuesta. el procesador comprueba los campos obligatorios, el identificador, la categoria, el estado y las reglas de "answer", "reason" y "sources". si falla la validacion o la llamada, guarda el motivo con un identificador de la consulta.
+
+
+**dificultades y correciones**: Al inicio, el aviso de consulta vacía aparecía con el identificador del archivo anterior. Movi "archivo.stem" al inicio del bucle para calcular el identificador antes de consultar el estado o registrar errores.
+
+**pruebas**:Ejecuté el programa con estados de prueba y confirmé que omitía las consultas en `resolved` y `needs_review`. También probé el inbox vacío y un archivo de estado con una llave faltante. La revisión con un webhook simulado comprobó el guardado de respuestas completas, los errores técnicos y de validación, y el reintento en otra ejecución.
+
+**Uso de IA.** Usé chatgpt como guía para escribir el código, interpretar errores de Python y preparar pruebas.
+**Pendiente.** Configurar la URL del webhook del equipo, ejecutar una consulta real y comprobar en `estado.json` que se guarde la respuesta completa. Volver a ejecutar para confirmar que esa consulta se omite si quedó finalizada.

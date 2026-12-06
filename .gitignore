@@ -1,2 +1,14 @@
+procesador-consultas\config.json
+.env
+.env.*
+data/*.json
+!data/.gitkeep
+*.pyc
+__pycache__/
+.venv/
+apikey*
+*.key
+credentials*.json
+database.sqlite*
 bajar
 subir

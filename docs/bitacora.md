@@ -179,9 +179,9 @@ Inicialmente configuré el método HTTP como GET. Al intentar ejecutar el flujo,
 Verifqué el archivo http.client.py que, según el README.md, es el encargado de establecer la comunicación entre Python y n8n mediante HTTP.
 Al analizar el código, identifiqué que la función call_n8n() envía los datos en formato JSON mediante el método POST. Por lo tanto, mantener el Webhook configurado exclusivamente con GET generaría una incompatibilidad al conectar Python con n8n, impidiendo el inicio del flujo y la ejecución de los nodos posteriores.
 Ejecute el comando:
----
+```
 Invoke-RestMethod http://localhost:5678/webhook-test/centro-horizonte Post
----
+```
 y verificó.
 Solución: Configurar el método HTTP del Webhook como POST.
 

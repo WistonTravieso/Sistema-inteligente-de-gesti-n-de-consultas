@@ -13,9 +13,22 @@
 - Próximos pasos y responsables:
   + Todo el equipo: Revisar, documentación, organizar archivos y parametrizar contenedores.
 
+## Wiston Travieso:
+
+### Sesión 2 / Día 1 — Inicialización de Archivos Base y Documentación
+Actividades realizadas:
+- Carga de Archivos Base del Proyecto
+- Montaje de la estructura principal del repositorio (\`docs/\`, \`knowledge/\`, \`inbox/\`, \`resultados/\`, \`src/\`, \`tests/\`) a partir del starter kit y verificación del montaje de la base de conocimiento institucional en \`knowledge/knowledge\_base.md\`. 
+- Elaboración del \`README.md\`\*\*: Creación de la guía de inicio del proyecto, detallando la arquitectura de 3 capas (Python ➔ n8n ➔ Gemini), prueba de los comandos de despliegue de infraestructura con Docker Compose, el mapa de archivos y la especificación explícita de la política de estados (\`RESPONDIDA\`, \`DERIVADA\`, \`ERROR\`).
+- Consolidación de Documentos de Diseño y Bitacora\*\*: Formalización de \`docs/diseno.md\` y \`docs/bitacora.md\`, definiendo la matriz de responsabilidades, los estándares de codificación (UTF-8, biblioteca estándar de Python) y la política de cero credenciales en el repositorio.
+
+Problemas para extraer el archivo y ejecutar docker en la carpeta equivocada, luego cree el contenedor con docker compose conecte gemini pero en mi cuenta no me quedan tokens, resolvimos avanzar con las de los compañeros.
+
+Se utiliza IA para pulir la estructura del proyecto y comprender la politica de estados
+
 ## Juan Cabrera:
 
-### fecha 03 y 04/12/26 - Desarrollo y pruebas de processor.py
+### Fecha 03 y 04/12/26 - Desarrollo y pruebas de processor.py
 
 **responsable**: Juan Cabrera
 

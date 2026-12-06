@@ -95,8 +95,7 @@ Se comprobó correctamente que el archivo knowledge_base.md se encuentra disponi
 
 la ruta: /files/knowledge/knowledge_base.md
 
-#### 16:30 — Cierre.
-
+### Cierre 16:30
 Se detuvo el entorno local mediante el comando:
 
 ```
@@ -158,3 +157,30 @@ Respuestas:
 #### Pendiente:
 
 Integrar Python con n8n. (El enlace se debe subir config.JSON)
+:
+#### 18:30 – Construcción del workflow de consultas
+Comencé a construir el siguiente flujo de trabajo en n8n:
+
+Webhook -> Read/Write Files from Disk -> Extract from File
+
+Configuración y observaciones:
+
+1. Webhook: permite iniciar el flujo al recibir una solicitud HTTP.
+2. Read/Write Files from Disk: permite leer y recuperar el archivo institucional del disco. Configuré el parámetro File(s) Selector con la ruta /files/knowledge/knowledge_base.md.
+3. Extract from File: permite extraer el contenido del documento institucional para su posterior procesamiento.
+Dificultades encontradas:
+
+1. Configuración del nodo Extract from File
+Inicialmente seleccioné la operación Extract From JSON, porque interpreté que, como la consigna solicitaba devolver una respuesta en formato JSON, debía utilizar dicha operación.
+Consulté a la IA y comprendí que estaba confundiendo el formato de entrada con el formato de salida. El documento institucional tiene extensión ".md" (Markdown), por lo que la operación adecuada es Extract From Text File. El formato JSON deberá generarse posteriormente a partir de la respuesta de Gemini.
+2. Configuración del nodo Webhook
+Inicialmente configuré el método HTTP como GET. Al intentar ejecutar el flujo, observé que permanecía esperando una solicitud HTTP.
+Verifqué el archivo http.client.py que, según el README.md, es el encargado de establecer la comunicación entre Python y n8n mediante HTTP.
+Al analizar el código, identifiqué que la función call_n8n() envía los datos en formato JSON mediante el método POST. Por lo tanto, mantener el Webhook configurado exclusivamente con GET generaría una incompatibilidad al conectar Python con n8n, impidiendo el inicio del flujo y la ejecución de los nodos posteriores.
+Ejecute el comando:
+---
+Invoke-RestMethod http://localhost:5678/webhook-test/centro-horizonte Post
+---
+y verificó.
+Solución: Configurar el método HTTP del Webhook como POST.
+

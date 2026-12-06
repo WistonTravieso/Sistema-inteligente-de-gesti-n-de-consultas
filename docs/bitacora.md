@@ -158,7 +158,7 @@ Respuestas:
 
 Integrar Python con n8n. (El enlace se debe subir config.JSON)
 :
-#### 18:30 – Construcción del workflow de consultas
+### 18:30 - 05/12/2026 – Construcción del workflow de consultas
 Comencé a construir el siguiente flujo de trabajo en n8n:
 
 Webhook -> Read/Write Files from Disk -> Extract from File
@@ -168,7 +168,8 @@ Configuración y observaciones:
 1. Webhook: permite iniciar el flujo al recibir una solicitud HTTP.
 2. Read/Write Files from Disk: permite leer y recuperar el archivo institucional del disco. Configuré el parámetro File(s) Selector con la ruta /files/knowledge/knowledge_base.md.
 3. Extract from File: permite extraer el contenido del documento institucional para su posterior procesamiento.
-Dificultades encontradas:
+
+### Dificultades encontradas:
 
 1. Configuración del nodo Extract from File
 Inicialmente seleccioné la operación Extract From JSON, porque interpreté que, como la consigna solicitaba devolver una respuesta en formato JSON, debía utilizar dicha operación.

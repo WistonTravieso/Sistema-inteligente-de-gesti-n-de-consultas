@@ -1,3 +1,4 @@
+procesador-consultas\config.json
 .env
 .env.*
 data/*.json

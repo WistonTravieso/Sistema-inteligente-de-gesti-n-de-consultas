@@ -183,5 +183,6 @@ Ejecute el comando:
 Invoke-RestMethod http://localhost:5678/webhook-test/centro-horizonte Post
 ```
 y verificó.
-Solución: Configurar el método HTTP del Webhook como POST.
+
+### Solución: Configurar el método HTTP del Webhook como POST.
 

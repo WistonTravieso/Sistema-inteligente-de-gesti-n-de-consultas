@@ -337,7 +337,7 @@ Pendiente: Verificación final de la integración con Python.
 - Solución al problema de lectura binaria de \`/files/knowledge/knowledge\_base.md\` en n8n mediante la extracción de texto (\`Extract from File\` o \`.binary.data.toText()\`) para alimentar el contexto de Gemini.
 - Revisión detallada de las reglas de negocio, la política de respuesta (\`resolved\` vs \`needs\_review\`) y la validación estricta del contrato JSON (\`id\`, \`category\`, \`status\`, \`answer\`, \`reason\`, \`sources\`).
 
-
+## Juan cabrera
 ## 07/12/2026 — Prueba del procesador con n8n
 
 Levanté n8n con Docker Compose e importé el workflow del equipo. Primero probé el webhook con `curl`. El procesador devolvía HTTP 404 porque `config.json` todavía apuntaba a `/webhook-test/`. Guardé la URL de producción (`/webhook/`) en mi configuración local y repetí la prueba.

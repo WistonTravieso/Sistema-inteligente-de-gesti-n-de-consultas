@@ -186,3 +186,21 @@ y verificó.
 
 ### Solución: Configurar el método HTTP del Webhook como POST.
 
+## Wiston Travieso
+### Fecha 06/12/2026 — Configuración del Entorno Local, Docker, Credenciales e Integración del Workflow (n8n) 
+### Actividades realizadas:
+- Configuración del Entorno de Desarrollo y Git
+- Creación y activación del entorno virtual de Python
+- Manejo del flujo de trabajo en Git: resolución de estados pendientes de merge, consolidación de la rama \`feature/wiston\` e integración directa en \`main\` (\`git add\`, \`git commit\` y \`git push origin main\`).
+- Despliegue e Infraestructura Docker.
+- Diagnóstico y solución del error de conexión con la API de Docker Desktop (inicio del servicio en Windows).
+- Levantamiento del contenedor de mediante \`docker compose up -d --wait\` y verificación del estado \*healthy\* escuchando en \`http://localhost:5678\`.
+- Comprobación del montaje de la base de conocimiento institucional en la ruta interna del contenedor \`/files/knowledge/knowledge\_base.md\`.
+- Configuración y Solución de Credenciales de IA.
+- Corrección del error de autenticación en n8n (cambio de proveedor de OpenRouter a la integración oficial de \*\*Google Gemini API\*\* con API Key individual de Google AI Studio).
+- Repaso del Workflow de Consultas
+- Problema: Trabajar en simultáno con n8n, Gabriela sube a git workflow.json y nosotros actualizamos los avances.
+- Importación y prueba del archivo \`workflow.json\` colaborativo en n8n local.
+- Solución al problema de lectura binaria de \`/files/knowledge/knowledge\_base.md\` en n8n mediante la extracción de texto (\`Extract from File\` o \`.binary.data.toText()\`) para alimentar el contexto de Gemini.
+- Revisión detallada de las reglas de negocio, la política de respuesta (\`resolved\` vs \`needs\_review\`) y la validación estricta del contrato JSON (\`id\`, \`category\`, \`status\`, \`answer\`, \`reason\`, \`sources\`).
+

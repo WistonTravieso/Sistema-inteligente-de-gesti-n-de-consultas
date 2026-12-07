@@ -185,6 +185,139 @@ Invoke-RestMethod http://localhost:5678/webhook-test/centro-horizonte Post
 y verificó.
 
 ### Solución: Configurar el método HTTP del Webhook como POST.
+## 17:30 - 06/12/2026 - Continuación:
+El flujo actualmente: 
+Webhook -> Read/Write Files from Disk -> Extrac from File -> Basic LLM Chain (Subnodo: Gemini) -> Respond to Webhook.
+Usé el nodo Básic LLM Chain para definir el prompt que perocesará el modelo Gemini para estructurar la repsuesta.
+Usé el nodo Respond Webhoook para personalizar las respuestas a las solicitudes entrantes ya que este trabaja en conjunto con Webhook.
+Luego diseñé un primer prompt para el Basic LLM Chain: 
+
+"Responde la consulta utilizando exclusivamente la información del siguiente documento institucional.
+
+Documento institucional:
+{{ $json.data }}
+
+Identificador de consulta:
+{{ $('Webhook').item.json.body.id }}
+
+Pregunta:
+{{ $('Webhook').item.json.body.question }}
+
+Si no encuentras información suficiente en el documento, indícalo. No inventes información".
+Los comandos seleccionados los arrastre desde el input (entrada) hasta el prompt.
+{{ $json.data }}: Encargado de recuperar la información institucional.
+{{ $('Webhook').item.json.body.id }}: Recupera el identificador de la consulta.
+{{ $('Webhook').item.json.body.question }}: Recupera la pregunta que debe procesar el gemini.
+
+Prueba: Inicié el Listen for test event en el nodo Webhook.
+Luego ejecuté este comando: 
+
+```
+irm http://localhost:5678/webhook-test/centro-horizonte -Method Post -ContentType "application/json" -Body '{"id":"consulta_001","question":"¿Cómo puedo contactar al área administrativa?"}'
+```
+Observación: Consulté a la IA sobre la estructura del comando irm en la terminal para realizar pruebas del workflow de n8n. Esto me permitió comprender cómo enviar una solicitud HTTP mediante el método POST, incorporando el identificador y la pregunta en formato JSON.
+La ejecución funcionó correctamente desde el punto de vista técnico, pero no cumplio con el contrato de respuestas. 
+
+Apartir de la primera prueba del workflow, identifiqué dos aspectos que necesitaban ajustes:
+1. El primero estaba relacionado con el contenido del prompt, ya que era necesario incorporar las políticas de respuesta institucional establecidas en la consigna. 
+Para solucionarlo, reformulé el prompt con IA y separé las instrucciones permanentes (System Message) de los datos dinámicos (User Message).
+2. El segundo estaba relacionado con el formato de salida. Si bien la ejecución fue exitosa y Gemini respondió utilizando la documentación institucional, la respuesta no respetó la estructura JSON requerida. 
+Para solucionar este problema, se plantea incorporar un Structured Output Parser y ajustar la configuración del nodo Respond to Webhook.
+Entonces ingresé al Basic LLM Chain, y coloque la opción Requiere un formato de salida específico. 
+Agregué el subnodo Structured Output Parser que está encargado de devolver los datos en formato JSON.
+### Dificultad que encontré: 
+En parámetros aparecía tipos de esquemas, entre ellos dos opciones: 
+1. Generate From JSON Example
+2. Define using JSON Schema
+### Pruebas:
+#### Para el primer parámetro: 
+En el ejemplo JSON coloqué: 
+{
+  "id": "consulta_001",
+  "category": "institucion",
+  "status": "resolved",
+  "answer": "Puede contactar mediante correo electrónico.",
+  "reason": null,
+  "sources": ["institucion"]
+}
+Luego, ejecuté en la terminal los siguientes comandos de prueba: 
+#### Consulta derivada Resolved:
+```
+irm http://localhost:5678/webhook-test/centro-horizonte -Method Post -ContentType "application/json" -Body '{"id":"consulta_001","question":"¿Cómo puedo contactar al área administrativa?"}'
+```
+#### Salida: 
+id : consulta_001
+categoría : institución
+estado : resuelto
+respuesta : La atención administrativa del Centro Horizonte se realiza exclusivamente a través del correo electrónico consultas@centrohorizonte.example. La organización no cuenta con una sede para atención presencial al público.
+razón : nulo
+fuentes
+0 : institución
+#### Consulta derivada a needs_review:
+```
+irm http://localhost:5678/webhook-test/centro-horizonte -Method Post -ContentType "application/json" -Body '{"id":"consulta_002","question":"¿Habrá cursos presenciales en verano?"}'
+```
+#### Salida:
+id : consulta_002
+categoría : Cursos
+estado : resuelto
+respuesta : La institución no publica información sobre cursos en modalidad presencial para el verano. Asimismo, según el calendario institucional, no existen horarios confirmados para actividades presenciales ni fechas de inicio anunciadas para enero de 2027.
+razón : nulo
+fuentes
+0 : Cursos; Calendarios.  
+#### Conclusión:
+El parámetro Generate From JSON Example genera un expeción en situaciones derivadas a needs_review, por lo que tiende a lanza un error.
+Uso de IA: Le solicité que me explicara la difrencia entre los parámetros, y la utilicé como guía para escribir el ejemplo JSON.
+#### Para el segundo parámetros: 
+Comprendí que, a diferencia de la opción Generate From JSON Example, que permite establecer la estructura de salida mediante un ejemplo, Define using JSON Schema permite definir explícitamente las reglas, los tipos de datos y los valores permitidos, proporcionando mayor control sobre la respuesta generada
+El ejemplo Json sugerido:
+{
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "category": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string"
+    },
+    "answer": {
+      "type": ["string", "null"]
+    },
+    "reason": {
+      "type": ["string", "null"]
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "id",
+    "category",
+    "status",
+    "answer",
+    "reason",
+    "sources"
+  ],
+  "additionalProperties": false
+}
+Realicé nuevamente las dos pruebas anteriores, manteniendo los mismos prompts y consultas. En esta ocasión, ambas respuestas fueron satisfactorias. La primera consulta se resolvió correctamente y la segunda fue derivada a revisión humana, respetando los valores nulos y la estructura solicitada. 
+El código anterior cumple con los seis requisitos básicos del contrato de respuestas. 
+### Cierre - 2:30 - 07/12/2026
+Verificación del Respond to Webhook.
+En esta etapa, se debe configurar la comunicación entre n8n y Python, definiendo qué información debe devolver el workflow al procesador Python y asegurando que la respuesta respete la estructua JSON.
+#### Solución: 
+Arrastré al parámetro Response Body el comando {{ $json.output }} permite extraer únicamente la respuesta generada por Gemini, para que el nodo Respond to Webhook devuelva a Python los seis campos establecidos en el contrato, sin incluir el objeto contenedor.
+#### Pruebas:
+Se volvió a ejecutar los comandos anteriores. Mediante las pruebas realizadas, se comprobó que el workflow devuelve un JSON que respeta el contrato de respuesta establecido en la Tarea 3. Se verificó tanto el funcionamiento de una consulta resuelta como el de una consulta derivada a revisión humana, obteniendo respuestas coherentes con la política institucional y sin afirmaciones injustificadas aparentes.
+#### Observación: 
+Publiqué el workflow y configuré el archivo config.json con la URL de producción para establecer la comunicación entre Python y n8n.
+Pendiente: Verificación final de la integración con Python.
 
 ## Wiston Travieso
 ### Fecha 06/12/2026 — Configuración del Entorno Local, Docker, Credenciales e Integración del Workflow (n8n) 
@@ -203,4 +336,3 @@ y verificó.
 - Importación y prueba del archivo \`workflow.json\` colaborativo en n8n local.
 - Solución al problema de lectura binaria de \`/files/knowledge/knowledge\_base.md\` en n8n mediante la extracción de texto (\`Extract from File\` o \`.binary.data.toText()\`) para alimentar el contexto de Gemini.
 - Revisión detallada de las reglas de negocio, la política de respuesta (\`resolved\` vs \`needs\_review\`) y la validación estricta del contrato JSON (\`id\`, \`category\`, \`status\`, \`answer\`, \`reason\`, \`sources\`).
-

@@ -1,5 +1,5 @@
 {
   "inbox_dir": "inbox",
   "state_file": "estado.json",
-  "webhook_url": "poner_aca_url_del_webhook"
+  "webhook_url": "http://localhost:5678/webhook/centro-horizonte"
 }

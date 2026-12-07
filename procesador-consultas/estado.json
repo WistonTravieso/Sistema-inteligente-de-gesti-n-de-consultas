@@ -5,62 +5,129 @@
   },
   "consulta_001": {
     "id": "consulta_001",
-    "status": "error",
-    "reason": "unknown url type: 'poner_aca_url_del_webhook'"
+    "category": "cursos",
+    "status": "resolved",
+    "answer": "No, el curso Programación Inicial no requiere conocimientos previos de programación.",
+    "reason": null,
+    "sources": [
+      "cursos"
+    ]
   },
   "consulta_002": {
     "id": "consulta_002",
-    "status": "error",
-    "reason": "unknown url type: 'poner_aca_url_del_webhook'"
+    "category": "horarios",
+    "status": "resolved",
+    "answer": "Programación Inicial se reúne los martes y jueves de 19:00 a 21:00, hora de Uruguay.",
+    "reason": null,
+    "sources": [
+      "calendario"
+    ]
   },
   "consulta_003": {
     "id": "consulta_003",
-    "status": "error",
-    "reason": "unknown url type: 'poner_aca_url_del_webhook'"
+    "category": "inscripciones",
+    "status": "resolved",
+    "answer": "Para inscribirse se requiere tener al menos 16 años, informar una dirección de correo y completar los datos solicitados en el formulario electrónico.",
+    "reason": null,
+    "sources": [
+      "inscripciones"
+    ]
   },
   "consulta_004": {
     "id": "consulta_004",
-    "status": "error",
-    "reason": "unknown url type: 'poner_aca_url_del_webhook'"
+    "category": "cursos",
+    "status": "resolved",
+    "answer": "Programación Inicial es gratuito.",
+    "reason": null,
+    "sources": [
+      "cursos"
+    ]
   },
   "consulta_005": {
     "id": "consulta_005",
-    "status": "error",
-    "reason": "unknown url type: 'poner_aca_url_del_webhook'"
+    "category": "certificaciones",
+    "status": "resolved",
+    "answer": "Los estudiantes reciben una constancia digital de participación completando al menos el 80% de las actividades obligatorias y entregando el proyecto final. Dicha constancia es enviada en formato PDF dentro de las dos semanas siguientes a la finalización del curso.",
+    "reason": null,
+    "sources": [
+      "certificaciones"
+    ]
   },
   "consulta_006": {
     "id": "consulta_006",
-    "status": "error",
-    "reason": "unknown url type: 'poner_aca_url_del_webhook'"
+    "category": "institucion",
+    "status": "resolved",
+    "answer": "La atención administrativa se realiza exclusivamente por correo electrónico a consultas@centrohorizonte.example.",
+    "reason": null,
+    "sources": [
+      "institucion"
+    ]
   },
   "consulta_007": {
     "id": "consulta_007",
-    "status": "error",
-    "reason": "unknown url type: 'poner_aca_url_del_webhook'"
+    "category": "cursos",
+    "status": "resolved",
+    "answer": "Para Programación Inicial no se solicita experiencia previa (ni experiencia laboral previa). El curso comienza el 9 de marzo de 2027 y se reúne los martes y jueves de 19:00 a 21:00, hora de Uruguay.",
+    "reason": null,
+    "sources": [
+      "cursos",
+      "inscripciones",
+      "calendario"
+    ]
   },
   "consulta_008": {
     "id": "consulta_008",
-    "status": "error",
-    "reason": "unknown url type: 'poner_aca_url_del_webhook'"
+    "category": "cursos",
+    "status": "resolved",
+    "answer": "Sí, Programación Inicial es gratuito. Además, los estudiantes que completan al menos el 80% de las actividades obligatorias y entregan el proyecto final reciben una constancia digital de participación en formato PDF dentro de las dos semanas siguientes a la finalización del curso.",
+    "reason": null,
+    "sources": [
+      "cursos",
+      "certificaciones"
+    ]
   },
   "consulta_009": {
     "id": "consulta_009",
-    "status": "error",
-    "reason": "unknown url type: 'poner_aca_url_del_webhook'"
+    "category": "inscripciones",
+    "status": "resolved",
+    "answer": "Sí, puedes inscribirte ya que Centro Horizonte ofrece talleres para personas a partir de 16 años (y cumples con el requisito de tener al menos 16 años). Respecto a los cursos presenciales en enero de 2027, la institución indica que no hay fechas de inicio anunciadas para ese mes y no publica información sobre cursos en modalidad presencial para el verano.",
+    "reason": null,
+    "sources": [
+      "institucion",
+      "cursos",
+      "inscripciones",
+      "calendario"
+    ]
   },
   "consulta_010": {
     "id": "consulta_010",
-    "status": "error",
-    "reason": "unknown url type: 'poner_aca_url_del_webhook'"
+    "category": "inscripciones",
+    "status": "resolved",
+    "answer": "Las inscripciones se realizan a través de un formulario electrónico disponible durante el período anunciado en el calendario. Se requiere tener al menos 16 años, informar una dirección de correo y completar los datos solicitados. Respecto al pago en cuotas, no hay información publicada sobre pagos en cuotas para actividades que tuvieran costo.",
+    "reason": null,
+    "sources": [
+      "inscripciones"
+    ]
   },
   "consulta_011": {
     "id": "consulta_011",
-    "status": "error",
-    "reason": "unknown url type: 'poner_aca_url_del_webhook'"
+    "category": "cursos",
+    "status": "resolved",
+    "answer": "La institución no publica información sobre cursos en modalidad presencial para el verano, y no hay fechas de inicio anunciadas para enero de 2027.",
+    "reason": null,
+    "sources": [
+      "cursos",
+      "calendario"
+    ]
   },
   "consulta_012": {
     "id": "consulta_012",
-    "status": "error",
-    "reason": "unknown url type: 'poner_aca_url_del_webhook'"
+    "category": "cursos",
+    "status": "needs_review",
+    "answer": null,
+    "reason": "La consulta es ambigua porque no especifica a qué curso se refiere, ya que la documentación detalla la duración de varios cursos diferentes (Programación Inicial, Herramientas Digitales y Seguridad Digital Cotidiana).",
+    "sources": [
+      "cursos"
+    ]
   }
 }

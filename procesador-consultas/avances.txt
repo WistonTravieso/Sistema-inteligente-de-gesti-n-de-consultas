@@ -11,7 +11,7 @@ Hecho
 [x] Incluir config.example.json sin secretos
 
 Pendiente
-[ ] Configurar webhook_url y comprobar el envío con call_n8n y el guardado de una respuesta completa por identificador.
-[ ] Verificar que un fallo de conexión o una respuesta inválida se registre como error con un motivo claro y que se conserven los resultados anteriores.
+[x] Configurar webhook_url y comprobar el envío con call_n8n y el guardado de una respuesta completa por identificador.
+[x] Verificar que un fallo de conexión o una respuesta inválida se registre como error con un motivo claro y que se conserven los resultados anteriores.
 [x] Documentar en README.md cómo configurar y ejecutar processor.py.
 [x] bitacora

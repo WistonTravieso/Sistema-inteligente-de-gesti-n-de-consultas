@@ -360,3 +360,18 @@ Levanté n8n con Docker Compose e importé el workflow del equipo. Primero prob�
 **Pendiente del equipo.** Revisar en el workflow las consultas 009, 010 y 011. Sus respuestas tienen el formato esperado, pero deberían derivarse a revisión humana porque la base de conocimiento no permite responder todas las partes.
 
 
+## 08/12/2026
+- Participantes: Juan Cabrera, Gabriela RodrÃ­guez, Wiston Travieso
+
+- Proposito de la sesión:
+  + Crear pruebas.
+  + Entre todos conversamos sobre el avance del proyecto, cumplimiento de las condiciones, verificaciÃ³n de las tareas, proyecciÃ³n de items faltantes.
+
+- Creaciónn de los documentos: (inbox/pruebas) y actualización de bitacora de equipo (`docs/bitacora.md`).
+
+- Próximos pasos y responsabilidades:
+  + Definir nombre
+  + Wiston: Documentar pruebas. Actualizar polí­ticas de estados.
+  + Juan: Ajsutar script de Python para informar envÃ­o de respuestas luego de la ejecución. Y agregar en diseño.md descripción de módulo python.
+  + Gabriela: Evaluar limitaciones, optimizar lectura de las bases de conocimiento en n8n para que cada preguntas no las vuelva a consultar.
+  + Presentación.

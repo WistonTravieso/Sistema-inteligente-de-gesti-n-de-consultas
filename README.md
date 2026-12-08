@@ -26,7 +26,7 @@ Este proyecto es un prototipo integral de gestión de consultas educativas. El s
 └── README.md                     # Guía de inicio y mapa del proyecto
 
 ```
-\## 🚀 Instrucciones para Conectar y Ejecutar el Sistema 
+## 🚀 Instrucciones para Conectar y Ejecutar el Sistema 
 
 ### 1\. Iniciar Infraestructura \`\`\`bash docker compose up -d
 
@@ -37,7 +37,7 @@ Este proyecto es un prototipo integral de gestión de consultas educativas. El s
 3. Activar el workflow (**Active**).
 
 
-### 3\ Ejecutar el procesador
+### 3\. Ejecutar el procesador
 
 1. Entrá a la carpeta `procesador-consultas`.
 

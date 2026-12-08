@@ -8,27 +8,36 @@ Este proyecto es un prototipo integral de gestión de consultas educativas. El s
 
 ```
 
-├── docs/                       # Documentación del proyecto
-│   ├── diseno.md               # Diseño conceptual y arquitectura
-│   ├── bitacora.md             # Distribución de tareas y acuerdos del equipo
-├── knowledge/                  # Base de conocimiento institucional
-│   └── knowledge_base.md       # Reglamento, cursos, inscripciones y horarios
-├── inbox/                      # Consultas entrantes en archivos .txt
-├── procesador-consultas/       # Código fuente en Python (Biblioteca estándar)
-│   ├── config.example.json     # Punto de entrada y procesamiento batch
-│   ├── processor.py            # Lógica de lectura, parseo y persistencia
-│   └── http_client.py          # Módulo de transporte HTTP (call_n8n)
-
-├── resultados/                 # Salida con persistencia acumulativa
-│   └── resultados.json         # Registro consolidado de estados y respuestas
-
-├── tests/                      # Suite de pruebas de comportamiento
-├── workflow.json           # Exportación del flujo de trabajo en n8n
-├── docker-compose.yml          # Infraestructura local de n8n v2.46.5
-└── README.md                   # Guía de inicio y mapa del proyecto
+├── docs/                         # Documentación del proyecto
+│   ├── bitacora.md               # Distribución de tareas y acuerdos del equipo
+│   ├── diseno.md                 # Diseño conceptual y arquitectura
+│   ├── especificacion_tecnica.md # Contrato JSON y política de estados
+│   ├── pruebas.md                # Registro de pruebas
+├── knowledge/                    # Base de conocimiento institucional
+│   └── knowledge_base.md         # Reglamento, cursos, inscripciones y horarios
+├── procesador-consultas/         # Modulo en Python (Biblioteca estándar)
+├── inbox/                        # Consultas entrantes en archivos .txt
+│   ├── config.example.json       # Configuración local de ejemplo, sin claves
+│   ├── estado.json               # Registro consolidado de estados y respuestas
+│   ├── http_client.py            # Módulo de transporte HTTP (call_n8n)
+│   └── processor.py              # Lógica de lectura, parseo y persistencia
+├── workflow.json                 # Exportación del flujo de trabajo en n8n
+├── docker-compose.yml            # Infraestructura local de n8n v2.46.5
+└── README.md                     # Guía de inicio y mapa del proyecto
 
 ```
-## Cómo ejecutar el procesador
+\## 🚀 Instrucciones para Conectar y Ejecutar el Sistema 
+
+### 1\. Iniciar Infraestructura \`\`\`bash docker compose up -d
+
+### 2\. Configurar e Importar Workflow
+
+1. Ingressar a `http://localhost:5678`.
+2. Importar `workflow.json` y vincular las credenciales de **Google Gemini API**.
+3. Activar el workflow (**Active**).
+
+
+### 3\ Ejecutar el procesador
 
 1. Entrá a la carpeta `procesador-consultas`.
 

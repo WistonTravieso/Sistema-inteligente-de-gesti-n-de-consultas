@@ -337,6 +337,16 @@ Pendiente: Verificación final de la integración con Python.
 - Solución al problema de lectura binaria de \`/files/knowledge/knowledge\_base.md\` en n8n mediante la extracción de texto (\`Extract from File\` o \`.binary.data.toText()\`) para alimentar el contexto de Gemini.
 - Revisión detallada de las reglas de negocio, la política de respuesta (\`resolved\` vs \`needs\_review\`) y la validación estricta del contrato JSON (\`id\`, \`category\`, \`status\`, \`answer\`, \`reason\`, \`sources\`).
 
+## Wiston Travieso
+## 07/12/2026 — Prueba del procesador con n8n
+Actividades realizadas:
+1. Sincronizacion y Control de Versiones: Sincronizacion completa de cambios en la rama main mediante git pull y resolucion de estados de merge y configuraciones locales.
+2. Ajustes y Correcciones Tecnicas para alinearse con el Webhook de n8n. Configuracion del Webhook: configuracion del nodo Webhook en metodo POST y respuesta sincrona mediante Respond to Webhook. Resolucion de error en Gemini API: solucion al error HTTP 404/500 cambiando el modelo a gemini-3.1-flash-lite.
+3. Pruebas de Integracion y Persistencia: Ejecucion del lote inicial de 12 consultas desde inbox verificando el recorrido Python -&gt; n8n -&gt; Gemini -&gt; estado.json. Comprobacion de idempotencia: confirmacion de que las consultas finalizadas (resolved / needs\_review) son omitidas en ejecuciones posteriores y solo se reintentan aquellas en estado error. Comprobacion de incremento: procesamiento exitoso de una nueva consulta (consulta\_013.txt) sin alterar las consultas previas. Manejo defensivo de casos borde: deteccion local y registro de error para consultas vacias (consulta\_vacia.txt).
+4. Documentacion Final: Elaboracion del informe de pruebas de integracion y persistencia en docs/pruebas.md. Actualizacion del archivo README.md con las instrucciones completas para levantar la infraestructura con Docker, configurar n8n y ejecutar el procesador Python.
+
+Resultados: Sistema de gestion de consultas 100% operativo, probado de extremo a extremo, resistente a fallos e idempotente, con toda la documentacion tecnica al dia en el repositorio de GitHub.
+
 ## Juan cabrera
 ## 07/12/2026 — Prueba del procesador con n8n
 
@@ -345,3 +355,5 @@ Levanté n8n con Docker Compose e importé el workflow del equipo. Primero prob�
 `processor.py` guardó en `estado.json` 11 consultas en `resolved` y una en `needs_review`. La consulta vacía se registró como `error` sin enviarse. Volví a ejecutar el procesador y en n8n la última ejecución siguió siendo la #22. Eso confirmó que las 12 consultas finalizadas se omitieron.
 
 **Pendiente del equipo.** Revisar en el workflow las consultas 009, 010 y 011. Sus respuestas tienen el formato esperado, pero deberían derivarse a revisión humana porque la base de conocimiento no permite responder todas las partes.
+
+

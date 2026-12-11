@@ -1,6 +1,6 @@
 # Informe de Pruebas de Integración 
 ## 1. Resumen de la Integración
-Se conectó el procesador Python con la URL de producción del workflow de n8n para realizar el recorrido completo de extremo a extremo: \`Archivo de consulta (.txt) ➔ Python ➔ Webhook n8n ➔ Google Gemini ➔ Python ➔ guardado en estado.json\` 
+Se conectó el procesador Python con la URL de producción del workflow de n8n para realizar el recorrido completo de extremo a extremo: Archivo de consulta (.txt) ➔ Python ➔ Webhook n8n ➔ Google Gemini ➔ Python ➔ guardado en estado.json
 ## 2. Resultados de las Corridas 
 
 ### Corrida 1: Procesamiento Inicial (Lote Completo)
@@ -29,3 +29,17 @@ Ese error (**AbortError** **/ "Esta operación fue abortada"**) en el nodo de **
 
 - ## 3\. Problemas Detectados y Soluciones Aplicadas
 - Deprecación de Modelo Gemini\*\*: Se seleccionó un modelo activo (\`gemini-3.1-flash-lite\`) en n8n para corregir errores HTTP 404.
+
+# Informe de Evaluación, Pruebas y Mejora Continua
+## 1\. Matriz de Pruebas y Evaluación Inicial (Línea de Base) 
+### 1.1 Comprobaciones Técnicas y de Resiliencia
+| Condición Probada | Resultado Esperado | Resultado Obtenido | Conclusión / Estado |
+| :--- | :--- | :--- | :--- | 
+| \*\*Consulta Vacía\*\* (\`consulta\_vacia.txt\`) | Detección local sin envío a n8n, registra \`status: error\`. | Detección inmediata en Python. Se asigna \`status: error\` y motivo explícito. | \*\*APROBADO\*\* | 
+| \*\*Persistencia entre Ejecuciones\*\* | Omitir consultas en \`resolved\` y \`needs\_review\` en la 2da corrida. | No se enviaron peticiones a n8n para consultas finalizadas; se reintentaron errores. | \*\*APROBADO\*\* | 
+| \*\*Respuesta JSON Inválida\*\* | Captura de violación de contrato en \`validar\_respuesta()\`. | Python detecta incoherencia de campos y asigna \`status: error\` técnico. | \*\*APROBADO\*\* | 
+| \*\*Archivo de Estado Corrupto\*\* | Detención crítica sin sobreescribir ni borrar el archivo previo. | \`json.load\(archivo_estado)\` detecta \`JSONDecodeError\`, emitie alerta y aborta ejecución de forma segura. | \*\*APROBADO\*\* | 
+| \*\*Fallo de Conexión con n8n\*\* | Captura de excepción de red (\`ConnectionError\`/Timeout). | Python registra \`status: error\` indicando falla en cliente HTTP. | \*\*APROBADO\*\* | --- 
+
+### 1.2 Registro de Consultas (12 Starter + 3 Adicionales) 
+

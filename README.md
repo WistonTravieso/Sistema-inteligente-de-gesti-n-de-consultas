@@ -154,13 +154,6 @@ Si todavía no existe el archivo `config.json`, crearlo a partir de la plantilla
 ```bash
 cp config.example.json config.json
 ```
-
-En Windows PowerShell, también se puede utilizar:
-
-```powershell
-Copy-Item config.example.json config.json
-```
-
 Abrir el archivo `config.json` y colocar la URL de producción del webhook en el campo `webhook_url`.
 
 Por ejemplo:

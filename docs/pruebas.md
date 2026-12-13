@@ -41,5 +41,222 @@ Ese error (**AbortError** **/ "Esta operación fue abortada"**) en el nodo de **
 | \*\*Archivo de Estado Corrupto\*\* | Detención crítica sin sobreescribir ni borrar el archivo previo. | \`json.load\(archivo_estado)\` detecta \`JSONDecodeError\`, emitie alerta y aborta ejecución de forma segura. | \*\*APROBADO\*\* | 
 | \*\*Fallo de Conexión con n8n\*\* | Captura de excepción de red (\`ConnectionError\`/Timeout). | Python registra \`status: error\` indicando falla en cliente HTTP. | \*\*APROBADO\*\* | --- 
 
-### 1.2 Registro de Consultas (12 Starter + 3 Adicionales) 
+### 1.2 Registro de Consultas
+
+REGISTRO DE EVALUACION Y PRUEBAS DE CONSULTAS (INBOX)
+
+- IDENTIFICADOR: consulta\_001 ----------------------------------------------------------------------
+  
+• Texto de la consulta: ¿Necesito saber programar para inscribirme en Programación Inicial?
+
+• Tipo de situacion: Consulta explicita y directa contemplada en la documentacion. Resultado esperado: Estado "resolved". Explicar que no se requieren conocimientos previos, citando la fuente "cursos". 
+
+• Resultado obtenido en estado.json:
+  "consulta_001": {
+    "id": "consulta_001",
+    "category": "cursos",
+    "status": "resolved",
+    "answer": "No, el curso Programación Inicial no requiere conocimientos previos de programación.",
+    "reason": null,
+    "sources": ["cursos"]
+    }
+
+• Contraste con la documentacion institucional: Coincide en un 100%. El reglamento de Cursos establece de forma explicita que Programacion Inicial es de nivel introductorio y no posee prerrequisitos tecnicos.
+
+---------------------------------------------------------------------
+
+- IDENTIFICADOR: consulta\_002 ----------------------------------------------------------------------
+
+• Texto de la consulta: "¿Qué días y a qué hora se dicta Programación Inicial en marzo de 2027?"
+
+• Tipo de situacion: Consulta directa de calendario.
+
+• Resultado esperado: Estado: "resolved". Categoria: "calendario". Respuesta: Informar dictado los martes y jueves de 19:00 a 21:00 (hora Uruguay).
+
+• Resultado obtenido en estado.json:"consulta_002": {
+    "id": "consulta_002",
+    "category": "horarios",
+    "status": "resolved",
+    "answer": "Programación Inicial se reúne los martes y jueves de 19:00 a 21:00, hora de Uruguay.",
+    "reason": null,
+    "sources": ["calendario"]
+  },
+
+• Contraste con la documentacion institucional: Coincide con la tabla de horarios del calendario institucional del centro educativo.
+
+-----------------------------------------------------------------------
+
+- IDENTIFICADOR: consulta\_003 ----------------------------------------------------------------------
+
+• Texto de la consulta: "¿Qué datos necesito para completar la inscripción?" 
+
+• Tipo de situacion: Consulta normativa sobre admision e inscripcion. 
+
+• Resultado esperado - Estado: "resolved" - Categoria: "inscripciones" - Respuesta: Detallar edad minima (16 años), correo electronico activo y formulario web. - Fuentes: ["inscripciones"] 
+
+• Resultado obtenido en estado.json:  "consulta_003": {
+    "id": "consulta_003",
+    "category": "inscripciones",
+    "status": "resolved",
+    "answer": "Para inscribirse se requiere tener al menos 16 años, informar una dirección de correo y completar los datos solicitados en el formulario electrónico.",
+    "reason": null,
+    "sources": [
+      "inscripciones"
+    ]
+
+• Contraste con la documentacion institucional: Coincide punto por punto con los requisitos formales estipulados en la seccion Inscripciones.
+
+---------------------------------------------------------------------- 
+
+- IDENTIFICADOR: consulta\_004 ----------------------------------------------------------------------
+
+• Texto de la consulta: "¿Programación Inicial tiene costo?" • Tipo de situacion: Consulta de costos. 
+
+• Resultado esperado: - Estado: "resolved" - Categoria: "cursos" - Respuesta: Confirmar que el curso es de acceso gratuito. - Fuentes: ["cursos"] 
+
+• Resultado obtenido en estado.json: "consulta_004": {
+    "id": "consulta_004",
+    "category": "cursos",
+    "status": "resolved",
+    "answer": "Programación Inicial es gratuito.",
+    "reason": null,
+    "sources": [
+      "cursos"
+    ]
+
+• Contraste con la documentacion institucional: Coincide con la definicion institucional de oferta publica sin costo para el estudiante. 
+
+---------------------------------------------------------------------
+
+- IDENTIFICADOR: consulta\_005 ----------------------------------------------------------------------
+
+- • Texto de la consulta: "¿Cómo consigo la constancia digital?"
+
+• Tipo de situacion: Consulta sobre procedimiento administrativo de certificacion. 
+
+• Resultado esperado: - Estado: "resolved" - Categoria: "certificaciones" - Respuesta: Explicar emision y envio en formato digital via correo electronico. - Fuentes: ["certificaciones"] 
+
+• Resultado obtenido en estado.json: "consulta_005": {
+    "id": "consulta_005",
+    "category": "certificaciones",
+    "status": "resolved",
+    "answer": "Los estudiantes reciben una constancia digital de participación completando al menos el 80% de las actividades obligatorias y entregando el proyecto final. Dicha constancia es enviada en formato PDF dentro de las dos semanas siguientes a la finalización del curso.",
+    "reason": null,
+    "sources": [
+      "certificaciones"
+    ]
+
+• Contraste con la documentacion institucional: Coincide plenamente con la normativa de Certificaciones Digitales. 
+
+---------------------------------------------------------------------
+
+- IDENTIFICADOR: consulta\_006 ----------------------------------------------------------------------
+
+• Texto de la consulta: "¿Cómo puedo contactar al área administrativa?
+• Tipo de situacion: Consulta sobre contacto con la institucion. 
+• Resultado esperado (Antes de ejecutar): - Estado: "resolved" - Categoria: "institucion" - Respuesta: Su atención administrativa se realiza exclusivamente por correo electrónico a consultas@centrohorizonte.example.
+• Resultado obtenido en estado.json: "consulta_006": {
+    "id": "consulta_006",
+    "category": "institucion",
+    "status": "resolved",
+    "answer": "La atención administrativa se realiza exclusivamente por correo electrónico a consultas@centrohorizonte.example.",
+    "reason": null,
+    "sources": [
+      "institucion"
+    ]
+• Contraste con la documentacion institucional: Coincide con la definicion institucional
+
+---------------------------------------------------------------------
+
+- IDENTIFICADOR: consulta\_007 ----------------------------------------------------------------------
+
+• Texto de la consulta: "¿Piden experiencia para Programación Inicial y cuál es su horario?
+
+• Tipo de situacion: Consulta sobre informacion concreta del curso
+
+• Resultado esperado : - Estado: "resolved" - Categoria: "cursos" - Respuesta: Para este curso no se requiere experiencia y detallar horarios
+
+• Resultado obtenido en estado.json: "consulta_007": {
+    "id": "consulta_007",
+    "category": "cursos",
+    "status": "resolved",
+    "answer": "Para Programación Inicial no se solicita experiencia previa (ni experiencia laboral previa). El curso comienza el 9 de marzo de 2027 y se reúne los martes y jueves de 19:00 a 21:00, hora de Uruguay.",
+    "reason": null,
+    "sources": [
+      "cursos",
+      "inscripciones",
+      "calendario"
+
+• Contraste con la documentacion institucional: Informacion respaldada directamente en cursos y calendario. 
+
+---------------------------------------------------------------------
+
+- IDENTIFICADOR: consulta\_008 ----------------------------------------------------------------------
+
+• Texto de la consulta: ¿Programación Inicial es gratuito y entregan algún certificado?
+
+• Tipo de situacion: 
+
+• Resultado esperado: - Estado: "resolved" - Categoria: "cursos" - Respuesta: Programacion inicial es gratuito y reciben constancia de participación
+
+• Resultado obtenido en estado.json: "consulta_008": {
+    "id": "consulta_008",
+    "category": "cursos",
+    "status": "resolved",
+    "answer": "Sí, Programación Inicial es gratuito. Además, los estudiantes que completan al menos el 80% de las actividades obligatorias y entregan el proyecto final reciben una constancia digital de participación en formato PDF dentro de las dos semanas siguientes a la finalización del curso.",
+    "reason": null,
+    "sources": [
+      "cursos",
+      "certificaciones"
+    ]
+
+• Contraste con la documentacion institucional: Responde correctamente con la informacion en cursos y certificaciones
+
+---------------------------------------------------------------------
+
+- IDENTIFICADOR: consulta\_009 ----------------------------------------------------------------------
+
+• Texto de la consulta: "Tengo 17 años. ¿Puedo inscribirme y planean ofrecer cursos presenciales en enero de 2027?
+
+• Tipo de situacion: Consulta multiple edade y cursos presenciales. 
+
+• Resultado esperado : - Estado: "resolved" - Categoria: "cursos" o "institucion" - Respuesta: Puedes insctibirte y la institución no publica información sobre cursos en modalidad presencial para el verano.
+
+• Resultado obtenido en estado.json: -"consulta_009": {
+    "id": "consulta_009",
+    "category": "inscripciones",
+    "status": "resolved",
+    "answer": "Sí, puedes inscribirte ya que Centro Horizonte ofrece talleres para personas a partir de 16 años (y cumples con el requisito de tener al menos 16 años). Respecto a los cursos presenciales en enero de 2027, la institución indica que no hay fechas de inicio anunciadas para ese mes y no publica información sobre cursos en modalidad presencial para el verano.",
+    "reason": null,
+    "sources": [
+      "institucion",
+      "cursos",
+      "inscripciones",
+      "calendario"
+    ]
+    
+• Contraste con la documentacion institucional: Responde correctamente con la informacion en institución y cursos.
+
+---------------------------------------------------------------------
+
+- IDENTIFICADOR: consulta\_010 ----------------------------------------------------------------------
+
+• Texto de la consulta: "¿Cómo me inscribo y puedo pagar en cuotas?
+
+• Resultado esperado: - Estado: "resolved" - Categoria: "inscripciones" - Respuesta:Las inscripciones se realizan a través de un formulario electrónico disponible durante el período anunciado en el calendario. No hay información publicada sobre pagos en cuotas para actividades que tuvieran costo.
+
+• Resultado obtenido en estado.json:  "consulta_010": {
+    "id": "consulta_010",
+    "category": "inscripciones",
+    "status": "resolved",
+    "answer": "Las inscripciones se realizan a través de un formulario electrónico disponible durante el período anunciado en el calendario. Se requiere tener al menos 16 años, informar una dirección de correo y completar los datos solicitados. Respecto al pago en cuotas, no hay información publicada sobre pagos en cuotas para actividades que tuvieran costo.",
+    "reason": null,
+    "sources": [
+      "inscripciones"
+    ]
+
+• Contraste con la documentacion institucional: Responde correctamente con la informacion en inscripciones
+
+---------------------------------------------------------------------
+
 

@@ -160,7 +160,7 @@ Por ejemplo:
 
 ```json
 {
-  "webhook_url": "http://localhost:5678/webhook/centro-horizonte"
+  "webhook_url": "Colocar url aquí"
 }
 ```
 
@@ -196,13 +196,6 @@ Ejecutar el siguiente comando:
 ```bash
 python3 processor.py
 ```
-
-En Windows, dependiendo de la instalación de Python, también se puede utilizar:
-
-```powershell
-python processor.py
-```
-
 El procesador gestionará las consultas pendientes y almacenará los resultados.
 
 ## Resultados del procesamiento

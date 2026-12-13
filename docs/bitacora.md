@@ -53,7 +53,7 @@ integré "call_n8n" que venia incluida como ayuda en el starter y también agreg
 
 Se comenzó con la lectura del archivo README.md, la guía de inicio y la especificación técnica del proyecto, con el objetivo de comprender los requisitos y preparar el entorno de trabajo.
 
-1. Preparación del entorno local
+#### 1. Preparación del entorno local
 
 Se extrajo el archivo ZIP correspondiente al starter del proyecto. Para realizar este procedimiento, se consultó a una herramienta de inteligencia artificial.
 
@@ -68,19 +68,19 @@ no configuration file provided: not found
 
 Solución aplicada: se accedió al directorio que contenía el archivo compose.yaml y se ejecutaron nuevamente los comandos, logrando iniciar correctamente el entorno.
 
-2. Configuración de n8n y credenciales
+#### 2. Configuración de n8n y credenciales
 
 Se accedió a n8n de manera local, se creó una cuenta de usuario y se configuró la credencial de Google Gemini mediante una clave API.
 
-3. Verificación de la conexión con Gemini
+#### 3. Verificación de la conexión con Gemini
 
 Se creó un flujo de trabajo denominado workflow_centro_horizonte.json. Para comprobar el funcionamiento de la credencial, se configuró un workflow básico compuesto por los siguientes nodos:
 
-When Chat Message Received.
+- When Chat Message Received.
 
-Basic LLM Chain.
+- Basic LLM Chain.
 
-Google Gemini Chat Model (subnodo).
+- Google Gemini Chat Model (subnodo).
 
 Se envió el siguiente mensaje desde el chat de n8n:
 
@@ -88,7 +88,7 @@ Se envió el siguiente mensaje desde el chat de n8n:
 
 Resultado: el modelo respondió correctamente, lo que permitió confirmar el funcionamiento de la credencial y la conexión con Gemini.
 
-4. Verificación de la versión de n8n y de la base de conocimiento
+#### 4. Verificación de la versión de n8n y de la base de conocimiento
 
 Se ejecutaron los siguientes comandos:
 
@@ -97,13 +97,13 @@ docker compose exec n8n ls -l /files/knowledge/knowledge_base.md
 
 Resultados obtenidos:
 
-Versión de n8n: 2.46.5.
+- Versión de n8n: 2.46.5.
 
-Disponibilidad del archivo knowledge_base.md dentro del contenedor de n8n.
+- Disponibilidad del archivo knowledge_base.md dentro del contenedor de n8n.
 
-Verificación de la ruta de acceso: /files/knowledge/knowledge_base.md.
+- Verificación de la ruta de acceso: /files/knowledge/knowledge_base.md.
 
-5. Cierre de la jornada
+#### 5. Cierre de la jornada
 
 Se detuvo el entorno local mediante el siguiente comando:
 
@@ -111,7 +111,7 @@ docker compose stop
 
 Balance de la jornada: se completó satisfactoriamente la preparación y verificación del entorno local, incluyendo el funcionamiento de Docker, n8n, la conexión con Gemini y la disponibilidad de la base de conocimiento institucional.
 
-Observaciones y aspectos pendientes: se solicitaron las direcciones de correo electrónico de los integrantes del equipo con el propósito de incorporarlos como colaboradores en n8n. Queda pendiente investigar la viabilidad de esta funcionalidad en la instancia local utilizada.
+#### Observaciones y aspectos pendientes: se solicitaron las direcciones de correo electrónico de los integrantes del equipo con el propósito de incorporarlos como colaboradores en n8n. Queda pendiente investigar la viabilidad de esta funcionalidad en la instancia local utilizada.
 
 ## Gabriela Rodríguez
 

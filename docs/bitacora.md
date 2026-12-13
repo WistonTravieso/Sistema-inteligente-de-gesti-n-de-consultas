@@ -47,85 +47,100 @@ integré "call_n8n" que venia incluida como ayuda en el starter y también agreg
 
 **Pendiente.** Configurar la URL del webhook del equipo, ejecutar una consulta real y comprobar en `estado.json` que se guarde la respuesta completa. Volver a ejecutar para confirmar que esa consulta se omite si quedó finalizada.
 
-## Gabriela Rodríguez:
+## Gabriela Rodríguez
 
-### 15:22 - 03/12/2026 - Preparación y verificación del entorno local:
+### 03/12/2026 – Preparación y verificación del entorno local
 
-Se comenzó con la lectura de los archivos README.md, la guía de inicio y la especificación técnica del proyecto, con el objetivo de comprender los requisitos y preparar el entorno de trabajo.
+Se comenzó con la lectura del archivo README.md, la guía de inicio y la especificación técnica del proyecto, con el objetivo de comprender los requisitos y preparar el entorno de trabajo.
 
-Se extrajo el archivo ZIP correspondiente al starter. Para realizar este procedimiento, consulté a la inteligencia artificial sobre cómo extraer un archivo ZIP.
+1. Preparación del entorno local
 
-Luego, se inició el entorno Docker siguiendo las instrucciones de la guía de inicio, mediante los siguientes comandos:
+Se extrajo el archivo ZIP correspondiente al starter del proyecto. Para realizar este procedimiento, se consultó a una herramienta de inteligencia artificial.
 
-```
+Posteriormente, se inició y verificó el entorno Docker siguiendo las instrucciones de la guía de inicio, mediante los siguientes comandos:
+
 docker compose up -d --wait
 docker compose ps
-```
 
-Problema: inicialmente, al ejecutar Docker Compose desde una carpeta incorrecta, apareció el mensaje no configuration file provided: not found.
+Problema identificado: al ejecutar Docker Compose desde un directorio incorrecto, se obtuvo el siguiente mensaje de error:
 
-Solución: Se accedió a la carpeta que contenía el archivo compose.YAML y se ejecutó nuevamente los comandos.
+no configuration file provided: not found
 
-Se accedió a n8n de manera local, se creó la cuenta de usuario y se configuró la credencial de Google Gemini mediante una clave API.
+Solución aplicada: se accedió al directorio que contenía el archivo compose.yaml y se ejecutaron nuevamente los comandos, logrando iniciar correctamente el entorno.
 
-#### Verificación de conexión con Gemini
+2. Configuración de n8n y credenciales
 
-Se creó un flujo de trabajo denominado workflow_centro_horizonte.json. Para comprobar el funcionamiento de la credencial, se utilizó un workflow básico compuesto por los siguientes nodos:
+Se accedió a n8n de manera local, se creó una cuenta de usuario y se configuró la credencial de Google Gemini mediante una clave API.
 
-When Chat Message Receive -> Basic LLM Chain -> Google Gemini Chat Model (subnodo).
+3. Verificación de la conexión con Gemini
+
+Se creó un flujo de trabajo denominado workflow_centro_horizonte.json. Para comprobar el funcionamiento de la credencial, se configuró un workflow básico compuesto por los siguientes nodos:
+
+When Chat Message Received.
+
+Basic LLM Chain.
+
+Google Gemini Chat Model (subnodo).
 
 Se envió el siguiente mensaje desde el chat de n8n:
 
 "Hola, responder únicamente si la conexión con Gemini funciona".
 
-El modelo respondió correctamente, lo que permitió verificar el funcionamiento de la conexión con Gemini.
+Resultado: el modelo respondió correctamente, lo que permitió confirmar el funcionamiento de la credencial y la conexión con Gemini.
 
-#### Verificación de la versión y documentación
+4. Verificación de la versión de n8n y de la base de conocimiento
 
 Se ejecutaron los siguientes comandos:
 
-```
 docker compose exec n8n n8n --version
 docker compose exec n8n ls -l /files/knowledge/knowledge_base.md
-```
 
-La versión de n8n obtenida fue 2.46.5.
+Resultados obtenidos:
 
-Se comprobó correctamente que el archivo knowledge_base.md se encuentra disponible dentro del contenedor de n8n.
+Versión de n8n: 2.46.5.
 
-la ruta: /files/knowledge/knowledge_base.md
+Disponibilidad del archivo knowledge_base.md dentro del contenedor de n8n.
 
-### Cierre 16:30
-Se detuvo el entorno local mediante el comando:
+Verificación de la ruta de acceso: /files/knowledge/knowledge_base.md.
 
-```
+5. Cierre de la jornada
+
+Se detuvo el entorno local mediante el siguiente comando:
+
 docker compose stop
-```
 
-Observación: solicité a mis compañeros sus correos electrónicos para agregarlos de colaboradores en n8n (no sé si se puede).
+Balance de la jornada: se completó satisfactoriamente la preparación y verificación del entorno local, incluyendo el funcionamiento de Docker, n8n, la conexión con Gemini y la disponibilidad de la base de conocimiento institucional.
 
-### 16:50 - 04/12/2026 - Continuación.
+Observaciones y aspectos pendientes: se solicitaron las direcciones de correo electrónico de los integrantes del equipo con el propósito de incorporarlos como colaboradores en n8n. Queda pendiente investigar la viabilidad de esta funcionalidad en la instancia local utilizada.
 
-Se inició el entorno Docker nuevamente, mediante los siguientes comandos:
+## Gabriela Rodríguez
 
-```
+### 04/12/2026 – Continuación de la preparación del entorno y revisión de avances
+
+#### 1. Reinicio del entorno local
+
+Se inició nuevamente el entorno Docker mediante los siguientes comandos:
+
+```bash
 docker compose up -d --wait
 docker compose ps
 ```
 
-Se accedió nuevamente a n8n localmente y, desde la sección Settings -> Users -> Invite, se agregaron los correos electrónicos de los integrantes del equipo.
+#### 2. Gestión de colaboradores en n8n
 
-Problema: No sé si funcionó y si tienen la posibilidad de editar el n8n.
+Se accedió nuevamente a n8n de manera local y, desde la sección Settings -> Users -> Invite, se agregaron las direcciones de correo electrónico de los integrantes del equipo.
 
-Solución: Queda pendiente comprobar si las invitaciones permiten a los compañeros acceder y editar el workflow.
+Dificultad identificada: no se pudo confirmar si las invitaciones fueron efectivas ni si los integrantes del equipo disponen de permisos para editar el workflow.
 
-#### Acceso al repositorio para verificar los avances
+#### Pendiente: comprobar si las invitaciones permiten a los compañeros acceder y editar el flujo de trabajo.
 
-Se utilizó la terminal para clonar el repositorio de GitHub, acceder a las carpetas del proyecto y revisar el código desarrollado por un compañero.
+#### 3. Acceso al repositorio y revisión de avances
 
-Se utilizaron comandos como:
+Se utilizó la terminal para clonar el repositorio de GitHub, acceder a los directorios del proyecto y revisar el código desarrollado por un compañero.
 
-```
+Se utilizaron los siguientes comandos:
+
+```bash
 cd $HOME
 git clone epts.git
 cd downloads
@@ -138,61 +153,106 @@ ls
 cat processor.py
 ```
 
-Se revisó el archivo processor.py para comprender su funcionamiento y determinar cómo se establecerá la comunicación entre Python y n8n.
+Se revisó el archivo processor.py con el objetivo de comprender su funcionamiento y determinar cómo se establecería la comunicación entre Python y n8n.
 
-#### Verificación de Python y Docker compose
+#### 4. Verificación de Python y Docker Compose
 
-Se ejectuan los comandos:
+Se ejecutaron los siguientes comandos para verificar las versiones instaladas:
 
-```
+```bash
 python --version
 docker compose version
 ```
 
-Respuestas:
+### Resultados obtenidos:
 
-- Python 3.15.2 Habilitado.
-- Docker Compose version v5.5.1 Habilitado.
+- Python: `3.15.2`.
+- Docker Compose: `v5.5.1`.
 
-#### Pendiente:
+Se comprobó que ambas herramientas se encontraban disponibles en el entorno local.
 
-Integrar Python con n8n. (El enlace se debe subir config.JSON)
-:
-### 18:30 - 05/12/2026 – Construcción del workflow de consultas
-Comencé a construir el siguiente flujo de trabajo en n8n:
+#### Actividad pendiente: integrar Python con n8n mediante la incorporación de la URL del webhook en el archivo config.json.
 
-Webhook -> Read/Write Files from Disk -> Extract from File
+---
 
-Configuración y observaciones:
+### 05/12/2026 – Construcción del workflow de consultas
 
-1. Webhook: permite iniciar el flujo al recibir una solicitud HTTP.
-2. Read/Write Files from Disk: permite leer y recuperar el archivo institucional del disco. Configuré el parámetro File(s) Selector con la ruta /files/knowledge/knowledge_base.md.
-3. Extract from File: permite extraer el contenido del documento institucional para su posterior procesamiento.
+#### 1. Diseño inicial del workflow
 
-### Dificultades encontradas:
+Se comenzó con la construcción del flujo de trabajo en n8n, incorporando los siguientes nodos:
 
-1. Configuración del nodo Extract from File
-Inicialmente seleccioné la operación Extract From JSON, porque interpreté que, como la consigna solicitaba devolver una respuesta en formato JSON, debía utilizar dicha operación.
-Consulté a la IA y comprendí que estaba confundiendo el formato de entrada con el formato de salida. El documento institucional tiene extensión ".md" (Markdown), por lo que la operación adecuada es Extract From Text File. El formato JSON deberá generarse posteriormente a partir de la respuesta de Gemini.
-2. Configuración del nodo Webhook
-Inicialmente configuré el método HTTP como GET. Al intentar ejecutar el flujo, observé que permanecía esperando una solicitud HTTP.
-Verifqué el archivo http.client.py que, según el README.md, es el encargado de establecer la comunicación entre Python y n8n mediante HTTP.
-Al analizar el código, identifiqué que la función call_n8n() envía los datos en formato JSON mediante el método POST. Por lo tanto, mantener el Webhook configurado exclusivamente con GET generaría una incompatibilidad al conectar Python con n8n, impidiendo el inicio del flujo y la ejecución de los nodos posteriores.
-Ejecute el comando:
+```text
+Webhook → Read/Write Files from Disk → Extract from File
 ```
+
+### Configuración y función de los nodos:
+
+- Webhook: permite iniciar el flujo de trabajo al recibir una solicitud HTTP.
+- Read/Write Files from Disk: permite leer y recuperar el archivo institucional almacenado en el disco. Se configuró el parámetro File(s) Selector con la ruta /files/knowledge/knowledge_base.md.
+- Extract from File: permite extraer el contenido del documento institucional para su posterior procesamiento.
+
+#### 2. Dificultades encontradas y soluciones aplicadas
+
+### Dificultad 1: configuración del nodo Extract from File
+
+Inicialmente, se seleccionó la operación Extract From JSON, debido a que se interpretó que, como la consigna solicitaba devolver una respuesta en formato JSON, debía utilizarse dicha operación.
+
+Uso de inteligencia artificial: se consultó a la IA para comprender el funcionamiento del nodo y se identificó que se estaba confundiendo el formato de entrada con el formato de salida.
+
+### Solución aplicada: se seleccionó la operación Extract From Text File, debido a que el documento institucional tiene extensión ".md"(Markdown). El formato JSON deberá generarse posteriormente a partir de la respuesta de Gemini.
+
+### Dificultad 2: configuración del nodo Webhook
+
+Inicialmente, se configuró el método HTTP como "GET". Al intentar ejecutar el flujo, se observó que permanecía esperando una solicitud HTTP.
+
+Se revisó el archivo http.client.py, que, según el README.md, es el encargado de establecer la comunicación entre Python y n8n mediante HTTP.
+
+Al analizar el código, se identificó que la función call_n8n() envía los datos en formato JSON mediante el método "POST".
+
+Por lo tanto, mantener el Webhook configurado exclusivamente con GET generaría una incompatibilidad al conectar Python con n8n, impidiendo el inicio del flujo y la ejecución de los nodos posteriores.
+
+### Solución: se configuró el método HTTP del nodo Webhook como "POST".
+
+Para realizar la verificación, se ejecutó el siguiente comando:
+
+```powershell
 Invoke-RestMethod http://localhost:5678/webhook-test/centro-horizonte Post
 ```
-y verificó.
 
-### Solución: Configurar el método HTTP del Webhook como POST.
-## 17:30 - 06/12/2026 - Continuación:
-El flujo actualmente: 
-Webhook -> Read/Write Files from Disk -> Extrac from File -> Basic LLM Chain (Subnodo: Gemini) -> Respond to Webhook.
-Usé el nodo Básic LLM Chain para definir el prompt que perocesará el modelo Gemini para estructurar la repsuesta.
-Usé el nodo Respond Webhoook para personalizar las respuestas a las solicitudes entrantes ya que este trabaja en conjunto con Webhook.
-Luego diseñé un primer prompt para el Basic LLM Chain: 
+Resultado registrado: se realizó la verificación del funcionamiento del Webhook.
 
-"Responde la consulta utilizando exclusivamente la información del siguiente documento institucional.
+---
+
+### 06/12/2026 – Continuación del desarrollo del workflow de consultas
+
+#### 1. Incorporación de nuevos nodos
+
+Se continuó con la construcción del workflow, incorporando los nodos necesarios para el procesamiento de las consultas mediante inteligencia artificial y la devolución de las respuestas.
+
+La estructura del flujo quedó conformada de la siguiente manera:
+
+```text
+Webhook
+    ↓
+Read/Write Files from Disk
+    ↓
+Extract from File
+    ↓
+Basic LLM Chain (subnodo: Gemini)
+    ↓
+Respond to Webhook
+```
+
+Se utilizó el nodo "Basic LLM Chain" para definir el prompt que procesará el modelo Gemini y establecer las instrucciones para la generación de las respuestas.
+
+Asimismo, se incorporó el nodo "Respond to Webhook", que permite personalizar las respuestas a las solicitudes entrantes y trabaja en conjunto con el nodo Webhook.
+
+#### 2. Diseño del prompt inicial
+
+Se diseñó un primer prompt para el nodo Basic LLM Chain:
+
+```text
+Responde la consulta utilizando exclusivamente la información del siguiente documento institucional.
 
 Documento institucional:
 {{ $json.data }}
@@ -203,35 +263,68 @@ Identificador de consulta:
 Pregunta:
 {{ $('Webhook').item.json.body.question }}
 
-Si no encuentras información suficiente en el documento, indícalo. No inventes información".
-Los comandos seleccionados los arrastre desde el input (entrada) hasta el prompt.
-{{ $json.data }}: Encargado de recuperar la información institucional.
-{{ $('Webhook').item.json.body.id }}: Recupera el identificador de la consulta.
-{{ $('Webhook').item.json.body.question }}: Recupera la pregunta que debe procesar el gemini.
-
-Prueba: Inicié el Listen for test event en el nodo Webhook.
-Luego ejecuté este comando: 
-
+Si no encuentras información suficiente en el documento, indícalo. No inventes información
 ```
+
+Las expresiones utilizadas se incorporaron arrastrando los datos desde el panel de entrada (Input) hasta el campo correspondiente al prompt.
+
+**Función de las expresiones utilizadas:**
+
+- `{{ $json.data }}`: recupera la información del documento institucional.
+- `{{ $('Webhook').item.json.body.id }}`: recupera el identificador de la consulta.
+- `{{ $('Webhook').item.json.body.question }}`: recupera la pregunta que debe procesar Gemini.
+
+#### 3. Primera prueba de funcionamiento del workflow
+
+Se activó la opción `Listen for test event` en el nodo Webhook.
+
+Posteriormente, se ejecutó el siguiente comando desde la terminal:
+
+```powershell
 irm http://localhost:5678/webhook-test/centro-horizonte -Method Post -ContentType "application/json" -Body '{"id":"consulta_001","question":"¿Cómo puedo contactar al área administrativa?"}'
 ```
-Observación: Consulté a la IA sobre la estructura del comando irm en la terminal para realizar pruebas del workflow de n8n. Esto me permitió comprender cómo enviar una solicitud HTTP mediante el método POST, incorporando el identificador y la pregunta en formato JSON.
-La ejecución funcionó correctamente desde el punto de vista técnico, pero no cumplio con el contrato de respuestas. 
 
-Apartir de la primera prueba del workflow, identifiqué dos aspectos que necesitaban ajustes:
-1. El primero estaba relacionado con el contenido del prompt, ya que era necesario incorporar las políticas de respuesta institucional establecidas en la consigna. 
-Para solucionarlo, reformulé el prompt con IA y separé las instrucciones permanentes (System Message) de los datos dinámicos (User Message).
-2. El segundo estaba relacionado con el formato de salida. Si bien la ejecución fue exitosa y Gemini respondió utilizando la documentación institucional, la respuesta no respetó la estructura JSON requerida. 
-Para solucionar este problema, se plantea incorporar un Structured Output Parser y ajustar la configuración del nodo Respond to Webhook.
-Entonces ingresé al Basic LLM Chain, y coloque la opción Requiere un formato de salida específico. 
-Agregué el subnodo Structured Output Parser que está encargado de devolver los datos en formato JSON.
-### Dificultad que encontré: 
-En parámetros aparecía tipos de esquemas, entre ellos dos opciones: 
-1. Generate From JSON Example
-2. Define using JSON Schema
-### Pruebas:
-#### Para el primer parámetro: 
-En el ejemplo JSON coloqué: 
+Uso de inteligencia artificial: se consultó a la IA sobre la estructura del comando `irm` en la terminal para realizar pruebas del workflow de n8n. Esto permitió comprender cómo enviar una solicitud HTTP mediante el método `POST`, incorporando el identificador y la pregunta en formato JSON.
+
+Resultado obtenido: la ejecución funcionó correctamente desde el punto de vista técnico. Sin embargo, la respuesta generada no cumplió con el contrato de respuestas establecido en la consigna.
+
+#### 4. Identificación de limitaciones y ajustes del workflow
+
+A partir de la primera prueba, se identificaron dos aspectos que requerían modificaciones.
+
+### Dificultad 1: contenido del prompt:
+
+El prompt inicial no contemplaba todas las políticas de respuesta institucional establecidas en la consigna.
+
+### Solución aplicada: se reformuló el prompt con ayuda de la inteligencia artificial, separando las instrucciones permanentes de los datos dinámicos:
+
+- System Message: instrucciones permanentes y políticas de respuesta institucional.
+- User Message: datos dinámicos correspondientes a cada consulta.
+
+### Dificultad 2: formato de salida
+
+Si bien la ejecución fue exitosa y Gemini respondió utilizando la documentación institucional, la respuesta no respetó la estructura JSON requerida.
+
+### Solución planteada: incorporar un Structured Output Parser y ajustar la configuración del nodo Respond to Webhook.
+
+#### 5. Incorporación del Structured Output Parser
+
+Se accedió al nodo Basic LLM Chain y se habilitó la opción `Require Specific Output Format`.
+
+Posteriormente, se agregó el subnodo "Structured Output Parser" , encargado de estructurar los datos de salida en formato JSON.
+
+### Dificultad identificada: dentro de los parámetros de configuración se encontraron dos opciones para definir el esquema de salida:
+
+1. Generate From JSON Example.
+2. Define using JSON Schema.
+
+Con el objetivo de determinar cuál de las dos opciones se adecuaba mejor a los requisitos del proyecto, se realizaron pruebas con ambas configuraciones.
+
+#### 6. Primera configuración: Generate From JSON Example
+
+Se seleccionó la opción `Generate From JSON Example` y se incorporó el siguiente ejemplo JSON:
+
+```json
 {
   "id": "consulta_001",
   "category": "institucion",
@@ -240,12 +333,19 @@ En el ejemplo JSON coloqué:
   "reason": null,
   "sources": ["institucion"]
 }
-Luego, ejecuté en la terminal los siguientes comandos de prueba: 
-#### Consulta derivada Resolved:
 ```
+
+Posteriormente, se realizaron dos pruebas desde la terminal.
+
+#### Prueba 1: consulta que debía resolverse (resolved)
+
+```powershell
 irm http://localhost:5678/webhook-test/centro-horizonte -Method Post -ContentType "application/json" -Body '{"id":"consulta_001","question":"¿Cómo puedo contactar al área administrativa?"}'
 ```
-#### Salida: 
+
+### Salida obtenida:
+
+```text
 id : consulta_001
 categoría : institución
 estado : resuelto
@@ -253,24 +353,41 @@ respuesta : La atención administrativa del Centro Horizonte se realiza exclusiv
 razón : nulo
 fuentes
 0 : institución
-#### Consulta derivada a needs_review:
 ```
+
+#### Prueba 2: consulta que debía derivarse a revisión humana (needs_review)
+
+```powershell
 irm http://localhost:5678/webhook-test/centro-horizonte -Method Post -ContentType "application/json" -Body '{"id":"consulta_002","question":"¿Habrá cursos presenciales en verano?"}'
 ```
-#### Salida:
+
+**Salida obtenida:**
+
+```text
 id : consulta_002
 categoría : Cursos
 estado : resuelto
 respuesta : La institución no publica información sobre cursos en modalidad presencial para el verano. Asimismo, según el calendario institucional, no existen horarios confirmados para actividades presenciales ni fechas de inicio anunciadas para enero de 2027.
 razón : nulo
 fuentes
-0 : Cursos; Calendarios.  
-#### Conclusión:
-El parámetro Generate From JSON Example genera un expeción en situaciones derivadas a needs_review, por lo que tiende a lanza un error.
-Uso de IA: Le solicité que me explicara la difrencia entre los parámetros, y la utilicé como guía para escribir el ejemplo JSON.
-#### Para el segundo parámetros: 
-Comprendí que, a diferencia de la opción Generate From JSON Example, que permite establecer la estructura de salida mediante un ejemplo, Define using JSON Schema permite definir explícitamente las reglas, los tipos de datos y los valores permitidos, proporcionando mayor control sobre la respuesta generada
-El ejemplo Json sugerido:
+0 : Cursos; Calendarios.
+```
+
+### Análisis de los resultados:
+
+La primera consulta se resolvió, mientras que la segunda fue clasificada como resuelta, a pesar de que debía derivarse a revisión humana.
+
+Durante el proceso de pruebas, también se identificaron dificultades con la opción `Generate From JSON Example` en situaciones correspondientes al estado `needs_review`, particularmente en relación con la estructura de los datos y el tratamiento de valores nulos.
+
+Uso de inteligencia artificial: se solicitó a la IA una explicación sobre las diferencias entre las dos opciones de configuración y se utilizó como herramienta de apoyo para elaborar el ejemplo JSON.
+
+#### 7. Segunda configuración: Define using JSON Schema
+
+A partir del análisis anterior, se comprendió que, a diferencia de la opción `Generate From JSON Example`, que establece la estructura de salida mediante un ejemplo, la opción `Define using JSON Schema` permite definir explícitamente las reglas, los tipos de datos y los valores admitidos por el esquema, proporcionando mayor control sobre la estructura de la respuesta generada.
+
+Se incorporó el siguiente esquema JSON sugerido:
+
+```json
 {
   "type": "object",
   "properties": {
@@ -306,18 +423,60 @@ El ejemplo Json sugerido:
   ],
   "additionalProperties": false
 }
-Realicé nuevamente las dos pruebas anteriores, manteniendo los mismos prompts y consultas. En esta ocasión, ambas respuestas fueron satisfactorias. La primera consulta se resolvió correctamente y la segunda fue derivada a revisión humana, respetando los valores nulos y la estructura solicitada. 
-El código anterior cumple con los seis requisitos básicos del contrato de respuestas. 
-### Cierre - 2:30 - 07/12/2026
-Verificación del Respond to Webhook.
-En esta etapa, se debe configurar la comunicación entre n8n y Python, definiendo qué información debe devolver el workflow al procesador Python y asegurando que la respuesta respete la estructua JSON.
-#### Solución: 
-Arrastré al parámetro Response Body el comando {{ $json.output }} permite extraer únicamente la respuesta generada por Gemini, para que el nodo Respond to Webhook devuelva a Python los seis campos establecidos en el contrato, sin incluir el objeto contenedor.
-#### Pruebas:
-Se volvió a ejecutar los comandos anteriores. Mediante las pruebas realizadas, se comprobó que el workflow devuelve un JSON que respeta el contrato de respuesta establecido en la Tarea 3. Se verificó tanto el funcionamiento de una consulta resuelta como el de una consulta derivada a revisión humana, obteniendo respuestas coherentes con la política institucional y sin afirmaciones injustificadas aparentes.
-#### Observación: 
-Publiqué el workflow y configuré el archivo config.json con la URL de producción para establecer la comunicación entre Python y n8n.
-Pendiente: Verificación final de la integración con Python.
+```
+
+### Pruebas realizadas:
+
+Se ejecutaron nuevamente los dos comandos de prueba anteriores, manteniendo los mismos prompts y consultas, con el objetivo de comparar los resultados obtenidos mediante ambas configuraciones.
+
+### Resultados obtenidos:
+
+- La primera consulta se resolvió correctamente (`resolved`).
+- La segunda consulta fue derivada a revisión humana (`needs_review`).
+- Se respetaron los valores nulos y la estructura JSON solicitada.
+- Se obtuvieron los seis campos obligatorios establecidos en el contrato de respuestas.
+
+#### Conclusión: se optó por utilizar la configuración `Define using JSON Schema`, debido a que permite establecer explícitamente la estructura de salida y los tipos de datos requeridos por el proyecto.
+
+### 8. Configuración y verificación del nodo Respond to Webhook
+
+En esta etapa, se trabajó en la configuración de la comunicación entre n8n y Python, definiendo qué información debía devolver el workflow al procesador Python y asegurando que la respuesta respetara la estructura JSON establecida.
+
+### Solución aplicada:
+
+Se incorporó la siguiente expresión en el parámetro `Response Body`, arrastrándola desde el panel de entrada:
+
+```text
+{{ $json.output }}
+```
+
+Esta expresión permite recuperar únicamente la respuesta estructurada generada por Gemini, de manera que el nodo Respond to Webhook devuelva a Python los seis campos establecidos en el contrato de respuestas, sin incluir el objeto contenedor.
+
+### Pruebas de verificación:
+
+Se ejecutaron nuevamente los comandos utilizados en las pruebas anteriores.
+
+Mediante estas pruebas, se comprobó que el workflow devuelve una estructura JSON acorde con el contrato de respuestas establecido en la Tarea 3.
+
+Se verificó tanto el funcionamiento de una consulta resuelta como el de una consulta derivada a revisión humana, obteniendo respuestas coherentes con la política institucional y sin afirmaciones injustificadas aparentes.
+
+### 9. Publicación del workflow
+
+Se publicó el workflow en n8n y se configuró el archivo `config.json` con la URL de producción del Webhook, con el objetivo de establecer la comunicación entre Python y n8n.
+
+### Resumen de las actividades realizadas:
+
+- Construcción del workflow de gestión de consultas.
+- Incorporación del modelo Gemini para el procesamiento de consultas.
+- Diseño y reformulación del prompt.
+- Identificación de dificultades y aplicación de soluciones.
+- Comparación de las configuraciones del Structured Output Parser.
+- Verificación de la estructura JSON mediante pruebas.
+- Configuración del nodo Respond to Webhook.
+- Publicación del workflow.
+- Incorporación de la URL de producción en el archivo `config.json`.
+
+#### Actividad pendiente: realizar la verificación final de la integración entre el procesador Python y el workflow de n8n.
 
 ## Wiston Travieso
 ### Fecha 06/12/2026 — Configuración del Entorno Local, Docker, Credenciales e Integración del Workflow (n8n) 

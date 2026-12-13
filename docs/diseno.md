@@ -32,19 +32,15 @@ El sistema de gestión de consultas distribuye sus responsabilidades en tres com
 
 ## Decisiones
 
-Justifiquen estado, clasificación, fundamentación, persistencia y errores. Registren alternativas consideradas.
-
-Expliquen cómo aplicarán la política de estados del proyecto ante:
-Una consulta que puede responderse con la documentación.
-Una consulta ambigua o sin información suficiente.
-Una consulta con varias preguntas, de las cuales solo algunas pueden responderse.
-Un fallo técnico durante el procesamiento.
-
 ## 🚦 Política de Estados
 
-* **`RESPONDIDA`** (`requiere_revision_humana: false`): La consulta se responde con la información explícita de `knowledge_base.md`.
-* **`DERIVADA`** (`requiere_revision_humana: true`): Consultas ambiguas, incompletas, múltiples con cobertura parcial o fuera del reglamento.
-* **`ERROR`** (`requiere_revision_humana: true`): Fallos de comunicación HTTP, timeout o formateo JSON.
+Los resultados quedan en estado.json. Cada consulta se guarda con el nombre de su archivo sin .txt.
+
+resolved — La consulta tiene una respuesta en la documentación.
+needs_review — La consulta requiere revisión humana puede ser ambigua o sin información suficiente, Una consulta con varias preguntas.
+El campo reason explica el motivo.
+error — La consulta está vacía o hubo un problema al procesarla. El campo reason indica qué pasó.
+Al ejecutar el programa otra vez, se saltean las consultas en resolved o needs_review y se vuelven a intentar las que quedaron en error. Las consultas vacías se registran sin enviarlas a n8n.
 
 
 ## Organización del trabajo

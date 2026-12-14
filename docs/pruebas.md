@@ -315,15 +315,74 @@ REGISTRO DE EVALUACION Y PRUEBAS DE CONSULTAS (INBOX)
 
 • Resultado esperado: - Estado: "resolved" - Categoria: "cursos" - Respuesta: Programacion inicial es gratuito y reciben constancia de participación
 
-• Resultado obtenido en estado.json: "consulta_008": {
-    "id": "consulta_008",
+• Resultado obtenido en estado.json: "consulta_013G": {
+    "id": "consulta_013G",
     "category": "cursos",
     "status": "resolved",
-    "answer": "Sí, Programación Inicial es gratuito. Además, los estudiantes que completan al menos el 80% de las actividades obligatorias y entregan el proyecto final reciben una constancia digital de participación en formato PDF dentro de las dos semanas siguientes a la finalización del curso.",
+    "answer": "Sí, el curso de Programación Inicial es gratuito. Respecto a la certificación, los estudiantes que completan al menos el 80% de las actividades obligatorias y entregan el proyecto final reciben una constancia digital de participación en formato PDF.",
     "reason": null,
     "sources": [
       "cursos",
       "certificaciones"
     ]
+• Contraste con la documentacion institucional: Procesa correctamente Inglés
 
-• Contraste con la documentacion institucional: 
+- IDENTIFICADOR: consulta\_014W ----------------------------------------------------------------------
+
+• Texto de la consulta: ¿Cuándo comienzan las clases de Python? ¿Cómo puedo obtener una beca?
+
+• Tipo de situacion: Dos consultas que no tienen informacion suficiente
+
+• Resultado esperado: - Estado: "needs_review" - Categoria: "cursos" - Respuesta: Derivar consulta, no hay informacion del curso ni de becas.
+
+• Resultado obtenido en estado.json:  "consulta_014W": {
+    "id": "consulta_014W",
+    "category": "cursos",
+    "status": "needs_review",
+    "answer": null,
+    "reason": "La documentación no contiene información sobre clases de Python ni sobre políticas o procesos para obtener becas.",
+    "sources": [
+      "cursos"
+    ]
+
+• Contraste con la documentacion institucional: Deriva correctamente. 
+
+- IDENTIFICADOR: consulta\_014G ----------------------------------------------------------------------
+
+• Texto de la consulta: Olá, tem curso de culinária?
+
+• Tipo de situacion: Consulta en portugues por cursos de cocina 
+
+• Resultado esperado: - Estado: "resolved" - Categoria: "cursos" - Respuesta: No existen cursos de cocina
+
+• Resultado obtenido en estado.json:  "consulta_014G": {
+    "id": "consulta_014G",
+    "category": "cursos",
+    "status": "resolved",
+    "answer": "La documentación institucional no menciona la oferta de cursos de culinaria. El Centro Horizonte ofrece únicamente los cursos de Programación Inicial, Herramientas Digitales y Seguridad Digital Cotidiana.",
+    "reason": null,
+    "sources": [
+      "cursos"
+    ]
+
+• Contraste con la documentacion institucional: Responde correctamente con la informacion pero en español, deberíamos ver que responda en el mismo idioma de la pregunta, 
+
+- IDENTIFICADOR: consulta\_015W ----------------------------------------------------------------------
+
+• Texto de la consulta: ¿Puedo anotarme en varios cursos en simultaneo?
+
+• Tipo de situacion: Consulta por informacion extra
+
+• Resultado esperado: - Estado: "needs_review" - Categoria: "cursos" - Respuesta: derivar, no tiene informacion suficiente.
+
+• Resultado obtenido en estado.json:    "consulta_015W": {
+    "id": "consulta_015W",
+    "category": "inscripciones",
+    "status": "needs_review",
+    "answer": null,
+    "reason": "La documentación institucional no menciona explícitamente si es posible inscribirse en varios cursos de forma simultánea, por lo que la consulta requiere una gestión humana.",
+    "sources": [
+      "inscripciones"
+    ]
+    
+• Contraste con la documentacion institucional: Deriva correctamente. 

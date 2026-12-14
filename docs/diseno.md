@@ -49,6 +49,26 @@ Relacionen actividades, responsabilidades y revisión entre integrantes.
 -----------------------------------------------------------------------------------------------------------
 (Organizar la info de arriba para que quede legible)
 
+## Diseño del procesador de consultas
+
+### Arquitectura
+
+El archivo `processor.py` procesa las consultas fuera de Docker. El recorrido es el siguiente:
+
+1. **Configuración:** lee `config.json` para obtener la carpeta de entrada, la ruta del archivo de estado y la URL del webhook.
+2. **Lectura de consultas:** recorre los archivos `.txt` de `inbox/` y usa el nombre sin extensión como identificador. Antes de leer cada consulta, comprueba si ya quedó finalizada en una ejecución anterior.
+3. **Envío a n8n:** envía el identificador y el texto de la consulta mediante `call_n8n()`. Si el archivo está vacío o contiene solo espacios o saltos de línea, registra un `error` y pasa al siguiente archivo sin enviarlo.
+4. **Validación de la respuesta:** `validar_respuesta()` comprueba los campos obligatorios, la coincidencia del identificador y los valores permitidos para la categoría y el estado. También verifica que `answer`, `reason` y `sources` cumplan las reglas del estado recibido y que las fuentes sean válidas y no estén repetidas.
+5. **Guardado de resultados:** guarda cada respuesta válida en el diccionario bajo su identificador. Si falla la comunicación con n8n o la respuesta es inválida, registra un `error` con el motivo y continúa con las demás consultas. Al terminar de recorrer `inbox/`, escribe el diccionario completo en el archivo de estado.
+
+### Decisiones técnicas
+
+Se utilizó un diccionario indexado por identificador para conservar los resultados entre ejecuciones. Al iniciar, el procesador carga el archivo de estado si existe. Si todavía no existe, empieza con un diccionario vacío. Si el archivo está corrupto, el procesador muestra un mensaje y se detiene antes de sobrescribirlo.
+
+Se decidió omitir las consultas en `resolved` o `needs_review`. Las que quedaron en `error` y siguen en `inbox/` con texto se vuelven a enviar una vez en la siguiente ejecución. Si siguen vacías, se registran como `error` sin enviarlas.
+
+Python comprueba que la respuesta de n8n incluya los campos obligatorios y que sus valores cumplan las reglas del proyecto, incluida la presencia de al menos una fuente para las respuestas `resolved`. Durante las pruebas del workflow, el equipo compara las respuestas con las fuentes citadas para comprobar que la documentación respalde su contenido.
+
 ## Diseño del workflow de consultas
 
 ### Arquitectura

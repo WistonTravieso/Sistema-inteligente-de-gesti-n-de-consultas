@@ -111,3 +111,4 @@ for archivo in sorted(inbox.glob("*.txt")):
 with open(ruta_estado, "w", encoding="utf-8") as archivo_estado:
     json.dump(estados, archivo_estado, ensure_ascii=False, indent=2)
 
+

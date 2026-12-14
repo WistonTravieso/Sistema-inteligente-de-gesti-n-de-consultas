@@ -117,5 +117,6 @@ Se decidió utilizar la URL de producción del Webhook para permitir que Python 
 
 El workflow fue publicado y se configuró la URL de producción en el archivo `config.json`.
 
-Las pruebas iniciales realizadas desde PowerShell fueron satisfactorias, tanto para una consulta resuelta como para una derivada a revisión humana. Queda pendiente la verificación completa de la integración con Python.
+Las pruebas iniciales realizadas desde PowerShell fueron satisfactorias, tanto para una consulta resuelta como para una derivada a revisión humana.
+Se verificó la integración ejecutando processor.py con la URL de producción. El procesador guardó 12 respuestas en estado.json y registró la consulta vacía como error sin enviarla. En la segunda ejecución, n8n no registró envíos nuevos.
 

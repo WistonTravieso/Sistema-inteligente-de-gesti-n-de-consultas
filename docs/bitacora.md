@@ -531,6 +531,19 @@ Levanté n8n con Docker Compose e importé el workflow del equipo. Primero prob�
   + Juan: Ajsutar script de Python para informar envi­o de respuestas luego de la ejecución. Y agregar en diseño.md descripción de módulo python.
   + Gabriela: Evaluar limitaciones, optimizar lectura de las bases de conocimiento en n8n para que cada preguntas no las vuelva a consultar.
   + Presentación.
+
+## Wiston Travieso
+## 10/12/2026 — Actualizar politica de estados
+
+## Wiston Travieso
+## 12/12/2026 — Documentar pruebas
+Para cada caso: 
+- La consulta o condición probada.
+- El resultado esperado.
+- El resultado obtenido.
+- La conclusión y los problemas detectados
+
+
 ## 13/12/2026 — Visor de respuestas guardadas y Descripcion del modulo de python
 - participante: Juan cabrera
 

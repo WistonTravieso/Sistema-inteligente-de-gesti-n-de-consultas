@@ -153,8 +153,11 @@ REGISTRO DE EVALUACION Y PRUEBAS DE CONSULTAS (INBOX)
 - IDENTIFICADOR: consulta\_006 ----------------------------------------------------------------------
 
 • Texto de la consulta: "¿Cómo puedo contactar al área administrativa?
+
 • Tipo de situacion: Consulta sobre contacto con la institucion. 
+
 • Resultado esperado (Antes de ejecutar): - Estado: "resolved" - Categoria: "institucion" - Respuesta: Su atención administrativa se realiza exclusivamente por correo electrónico a consultas@centrohorizonte.example.
+
 • Resultado obtenido en estado.json: "consulta_006": {
     "id": "consulta_006",
     "category": "institucion",
@@ -195,7 +198,7 @@ REGISTRO DE EVALUACION Y PRUEBAS DE CONSULTAS (INBOX)
 
 • Texto de la consulta: ¿Programación Inicial es gratuito y entregan algún certificado?
 
-• Tipo de situacion: 
+• Tipo de situacion: Consultas concretas con respuestas en cursos y certificaciones
 
 • Resultado esperado: - Estado: "resolved" - Categoria: "cursos" - Respuesta: Programacion inicial es gratuito y reciben constancia de participación
 
@@ -218,7 +221,7 @@ REGISTRO DE EVALUACION Y PRUEBAS DE CONSULTAS (INBOX)
 
 • Texto de la consulta: "Tengo 17 años. ¿Puedo inscribirme y planean ofrecer cursos presenciales en enero de 2027?
 
-• Tipo de situacion: Consulta multiple edade y cursos presenciales. 
+• Tipo de situacion: Consulta multiple edad y cursos presenciales. 
 
 • Resultado esperado : - Estado: "resolved" - Categoria: "cursos" o "institucion" - Respuesta: Puedes insctibirte y la institución no publica información sobre cursos en modalidad presencial para el verano.
 
@@ -259,4 +262,68 @@ REGISTRO DE EVALUACION Y PRUEBAS DE CONSULTAS (INBOX)
 
 ---------------------------------------------------------------------
 
+- IDENTIFICADOR: consulta\_011 ----------------------------------------------------------------------
 
+• Texto de la consulta: "¿Habrá cursos presenciales durante enero de 2027?
+
+• Tipo de situacion: Consulta sobre datos de cursos y calendario. 
+
+• Resultado esperado : - Estado: "resolved" - Categoria: "calendario" - Respuesta: No hay horarios confirmados para actividades presenciales ni fechas de inicio anunciadas para enero de 2027.
+
+• Resultado obtenido en estado.json: "consulta_011": {
+    "id": "consulta_011",
+    "category": "cursos",
+    "status": "resolved",
+    "answer": "La institución no publica información sobre cursos en modalidad presencial para el verano, y no hay fechas de inicio anunciadas para enero de 2027.",
+    "reason": null,
+    "sources": [
+      "cursos",
+      "calendario"
+    ]
+
+• Contraste con la documentacion institucional: Coincide con los datos en calendario pero asigna cursos a la categoria principal, igual es coherente
+
+---------------------------------------------------------------------
+
+- IDENTIFICADOR: consulta\_012 ----------------------------------------------------------------------
+
+• Texto de la consulta: "¿Cuánto dura el curso?
+
+• Tipo de situacion: Consulta incompleta, no especifica a que curso se refiere, debe deribar. 
+
+• Resultado esperado : - Estado: "needs_review" - Categoria: "cursos" - Respuesta: null
+
+• Resultado obtenido en estado.json:   "consulta_012": {
+    "id": "consulta_012",
+    "category": "cursos",
+    "status": "needs_review",
+    "answer": null,
+    "reason": "La consulta es ambigua porque no especifica a qué curso se refiere, ya que la documentación detalla la duración de varios cursos diferentes (Programación Inicial, Herramientas Digitales y Seguridad Digital Cotidiana).",
+    "sources": [
+      "cursos"
+    ]
+
+• Contraste con la documentacion institucional: Es correcto porque en la pregunta no hay informacion suficiente
+
+---------------------------------------------------------------------
+
+- IDENTIFICADOR: consulta\_013G ----------------------------------------------------------------------
+
+• Texto de la consulta: Is the Initial Program free and does it provide a certificate?
+
+• Tipo de situacion: Misma consulta 8 pero en ingles
+
+• Resultado esperado: - Estado: "resolved" - Categoria: "cursos" - Respuesta: Programacion inicial es gratuito y reciben constancia de participación
+
+• Resultado obtenido en estado.json: "consulta_008": {
+    "id": "consulta_008",
+    "category": "cursos",
+    "status": "resolved",
+    "answer": "Sí, Programación Inicial es gratuito. Además, los estudiantes que completan al menos el 80% de las actividades obligatorias y entregan el proyecto final reciben una constancia digital de participación en formato PDF dentro de las dos semanas siguientes a la finalización del curso.",
+    "reason": null,
+    "sources": [
+      "cursos",
+      "certificaciones"
+    ]
+
+• Contraste con la documentacion institucional: 

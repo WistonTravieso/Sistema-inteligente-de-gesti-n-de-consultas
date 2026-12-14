@@ -521,13 +521,22 @@ Levanté n8n con Docker Compose e importé el workflow del equipo. Primero prob�
 
 - Proposito de la sesión:
   + Crear pruebas.
-  + Entre todos conversamos sobre el avance del proyecto, cumplimiento de las condiciones, verificaciÃ³n de las tareas, proyecciÃ³n de items faltantes.
+  + Entre todos conversamos sobre el avance del proyecto, cumplimiento de las condiciones, verificación de las tareas, proyección de items faltantes.
 
 - Creaciónn de los documentos: (inbox/pruebas) y actualización de bitacora de equipo (`docs/bitacora.md`).
 
 - Próximos pasos y responsabilidades:
   + Definir nombre
   + Wiston: Documentar pruebas. Actualizar polí­ticas de estados.
-  + Juan: Ajsutar script de Python para informar envÃ­o de respuestas luego de la ejecución. Y agregar en diseño.md descripción de módulo python.
+  + Juan: Ajsutar script de Python para informar envi­o de respuestas luego de la ejecución. Y agregar en diseño.md descripción de módulo python.
   + Gabriela: Evaluar limitaciones, optimizar lectura de las bases de conocimiento en n8n para que cada preguntas no las vuelva a consultar.
   + Presentación.
+## 13/12/2026 — Visor de respuestas guardadas y Descripcion del modulo de python
+- participante: Juan cabrera
+Creé `respuestas.py` para ver en la terminal los resultados guardados en `estado.json`. Me basé en `processor.py` para abrir el archivo con `json.load()` y buscar cada registro por el identificador de la consulta.
+
+Para cada consulta, usé `.get()` para buscar la respuesta en `answer`. Si el campo falta o está en `null`, muestro el motivo guardado en `reason`. Dejé las consultas en el mismo orden del archivo y agregué una línea entre ellas para que sea más fácil leerlas.
+
+Hice el visor en un archivo aparte para poder consultar los resultados guardados sin volver a ejecutar el procesador. 
+
+También agregué a docs/diseno.md una sección sobre processor.py. Expliqué cómo lee las consultas, las envía a n8n y guarda los resultados. Aclaré que el procesador verifica que el id devuelto sea el mismo que envió y que la categoría y el estado estén entre las opciones permitidas por el proyecto.

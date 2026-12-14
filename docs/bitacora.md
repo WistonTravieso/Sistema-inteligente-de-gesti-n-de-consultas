@@ -533,6 +533,8 @@ Levanté n8n con Docker Compose e importé el workflow del equipo. Primero prob�
   + Presentación.
 ## 13/12/2026 — Visor de respuestas guardadas y Descripcion del modulo de python
 - participante: Juan cabrera
+
+
 Creé `respuestas.py` para ver en la terminal los resultados guardados en `estado.json`. Me basé en `processor.py` para abrir el archivo con `json.load()` y buscar cada registro por el identificador de la consulta.
 
 Para cada consulta, usé `.get()` para buscar la respuesta en `answer`. Si el campo falta o está en `null`, muestro el motivo guardado en `reason`. Dejé las consultas en el mismo orden del archivo y agregué una línea entre ellas para que sea más fácil leerlas.

@@ -36,18 +36,11 @@ El sistema de gestión de consultas distribuye sus responsabilidades en tres com
 
 Los resultados quedan en estado.json. Cada consulta se guarda con el nombre de su archivo sin .txt.
 
-resolved — La consulta tiene una respuesta en la documentación.
-needs_review — La consulta requiere revisión humana puede ser ambigua o sin información suficiente, Una consulta con varias preguntas.
+- resolved — La consulta tiene una respuesta en la documentación.
+- needs_review — La consulta requiere revisión humana puede ser ambigua o sin información suficiente, Una consulta con varias preguntas.
 El campo reason explica el motivo.
-error — La consulta está vacía o hubo un problema al procesarla. El campo reason indica qué pasó.
-Al ejecutar el programa otra vez, se saltean las consultas en resolved o needs_review y se vuelven a intentar las que quedaron en error. Las consultas vacías se registran sin enviarlas a n8n.
-
-
-## Organización del trabajo
-
-Relacionen actividades, responsabilidades y revisión entre integrantes.
------------------------------------------------------------------------------------------------------------
-(Organizar la info de arriba para que quede legible)
+- error — La consulta está vacía o hubo un problema al procesarla. El campo reason indica qué pasó.
+-Al ejecutar el programa otra vez, se saltean las consultas en resolved o needs_review y se vuelven a intentar las que quedaron en error. Las consultas vacías se registran sin enviarlas a n8n.
 
 ## Diseño del procesador de consultas
 

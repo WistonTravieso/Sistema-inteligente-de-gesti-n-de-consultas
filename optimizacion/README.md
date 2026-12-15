@@ -29,15 +29,15 @@ Recupera el conocimiento almacenado en la tabla y lo proporciona a Gemini para g
 
 flowchart LR
 
-&#x20;   A\[Webhook POST] --> B\[Get row]
+ A\[Webhook POST] --> B\[Get row]
 
-&#x20;   B --> C\[Basic LLM Chain]
+ B --> C\[Basic LLM Chain]
 
-&#x20;   D\[Gemini] -.-> C
+ D\[Gemini] -.-> C
 
-&#x20;   E\[Structured Output Parser] -.-> C
+ E\[Structured Output Parser] -.-> C
 
-&#x20;   C --> F\[Respond to Webhook]
+ C --> F\[Respond to Webhook]
 
 ```
 ## Estructura
@@ -90,7 +90,7 @@ La alternativa elimina la lectura y extracción repetitiva del archivo y permite
 Sin embargo, la tabla continúa consultándose por cada pregunta, Gemini sigue recibiendo el contenido completo y es necesario actualizar la tabla cuando cambia el documento original.
 
 ## Conclusión
-La propuesta constituye una alternativa funcional de optimización. Si bien se comprobó su funcionamiento mediante pruebas preliminares, queda pendiente una evaluación comparativa de rendimiento, consumo de tokens y escalabilidad.
+#### La propuesta constituye una alternativa funcional de optimización. Si bien se comprobó su funcionamiento mediante pruebas preliminares, queda pendiente una evaluación comparativa de rendimiento, consumo de tokens y escalabilidad.
 Por este motivo, se presenta como una solución experimental independiente del sistema principal.
 ---
 

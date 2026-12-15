@@ -68,13 +68,13 @@ flowchart LR
 
 Invoke-RestMethod `
 
-&#x20; -Uri "http://localhost:5678/webhook-test/centro-horizonte-optimizado" `
+-Url "aqui se pone la url de prueba" `
 
-&#x20; -Method Post `
+-Method Post `
 
-&#x20; -ContentType "application/json" `
+-ContentType "application/json" `
 
-&#x20; -Body '{"id":"consulta\_001","question":"Como puedo contactar al area administrativa?"}'
+-Body '{"id":"consulta\_001","question":"Como puedo contactar al area administrativa?"}'
 
 ```
 ## Comparación

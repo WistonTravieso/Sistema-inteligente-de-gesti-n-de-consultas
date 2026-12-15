@@ -90,8 +90,7 @@ La alternativa elimina la lectura y extracción repetitiva del archivo y permite
 Sin embargo, la tabla continúa consultándose por cada pregunta, Gemini sigue recibiendo el contenido completo y es necesario actualizar la tabla cuando cambia el documento original.
 
 ## Conclusión
-#### La propuesta constituye una alternativa funcional de optimización. Si bien se comprobó su funcionamiento mediante pruebas preliminares, queda pendiente una evaluación comparativa de rendimiento, consumo de tokens y escalabilidad.
-Por este motivo, se presenta como una solución experimental independiente del sistema principal.
+#### La propuesta constituye una alternativa funcional de optimización. Si bien se comprobó su funcionamiento mediante pruebas preliminares, queda pendiente una evaluación comparativa de rendimiento, consumo de tokens y escalabilidad. Por este motivo, se presenta como una solución experimental independiente del sistema principal.
 ---
 
 

@@ -248,7 +248,7 @@ Los siguientes ejemplos son ilustrativos y permiten comprender el comportamiento
 
 **Consulta:**
 
-¿El Centro Horizonte ofrece cursos de cocina?
+¿Cuánto dura el curso?
 
 **Resultado esperado:**
 

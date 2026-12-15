@@ -289,7 +289,7 @@ REGISTRO DE EVALUACION Y PRUEBAS DE CONSULTAS (INBOX)
 
 • Texto de la consulta: "¿Cuánto dura el curso?
 
-• Tipo de situacion: Consulta incompleta, no especifica a que curso se refiere, debe deribar. 
+• Tipo de situacion: Consulta incompleta, no especifica a que curso se refiere, debe derivar. 
 
 • Resultado esperado : - Estado: "needs_review" - Categoria: "cursos" - Respuesta: null
 

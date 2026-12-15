@@ -1,21 +1,27 @@
 # Presentación y demostración
+
 ## Presentación
-[ver presentación en PDF] (./Presentacion_UTEC_Centro_Horizonte.pdf)
 
-## Instrucciones para la Demostración:
+[Ver presentación en PDF](./Presentacion_UTEC_Centro_Horizonte.pdf)
 
-1. Ubícate en la carpeta 'procesador-consultas' dentro de 'sistema-inteligente-de-consultas'
+## Instrucciones para la demostración
 
-bash
-cd sistema-inteligente-de-consultas/procesador-consultas
+1. Ubícate en la carpeta `procesador-consultas` dentro de `sistema-inteligente-de-consultas`:
 
-2. ingrese una consulta en formato .txt dentro de la carpeta 'inbox'.
+   ```bash
+   cd sistema-inteligente-de-consultas/procesador-consultas
+   ```
 
-3. ejecuta el procesador con el siguiente comando:
+2. Ingresa una consulta en formato `.txt` dentro de la carpeta `inbox`.
 
-bash
-python3 processor.py
+3. Ejecuta el procesador con el siguiente comando:
 
-4. para visualizar los resultados obtenidos, ejecuta:
-bash
-python3 respuestas.py
+   ```bash
+   python3 processor.py
+   ```
+
+4. Para visualizar los resultados obtenidos, ejecuta:
+
+   ```bash
+   python3 respuestas.py
+   ```

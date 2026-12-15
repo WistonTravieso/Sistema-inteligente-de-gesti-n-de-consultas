@@ -77,20 +77,6 @@ Invoke-RestMethod `
 -Body '{"id":"consulta\_001","question":"Como puedo contactar al area administrativa?"}'
 
 ```
-## Comparación
-
-| Operación | Original | Optimizado |
-
-|---|---|---|
-
-| Lectura y extracción del archivo | Por consulta | Durante la carga o actualización |
-
-| Almacenamiento intermedio | No | Data Table |
-
-| Nodos principales por consulta | 5 | 4 |
-
-| Consulta a Gemini | Por consulta | Por consulta |
-
 ## Pruebas preliminares
 Se verificó:
 - La carga y actualización del conocimiento sin duplicar registros.

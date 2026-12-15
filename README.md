@@ -72,7 +72,6 @@ flowchart TD
 ├── docs/
 │   ├── bitacora.md
 │   ├── diseno.md
-│   ├── especificacion_tecnica.md
 │   └── pruebas.md
 ├── knowledge/
 │   └── knowledge_base.md
